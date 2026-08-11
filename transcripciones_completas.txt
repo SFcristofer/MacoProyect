@@ -1,0 +1,711 @@
+El contenido generado por IA puede ser incorrecto
+
+Abner Trujillo empezó la transcripción
+
+Abner Trujillo
+0 30:03
+Abner Trujillo 0 minutos 3 segundos
+Parto pantalla.
+A
+
+Abraham
+0 70:07
+Abraham 0 minutos 7 segundos
+Abrir el arte este largo, no recuerdo si está en experiencia.
+AM
+
+Ana Maria
+0 70:07
+Ana Maria 0 minutos 7 segundos
+Avenir, antes que nada, no recuerdo si ya les había presentado aquí al ingeniero Abraham es que nos está ayudando en la parte de sistemas, es quien conoce toda la parte de la implementación de Salesforce. Entonces este pues le pedí que estuviera con nosotros ya como parte del arranque, ¿no?
+A
+
+Abraham
+0 130:13
+Abraham 0 minutos 13 segundos
+Además, es que conoces.
+
+Abner Trujillo
+0 180:18
+Abner Trujillo 0 minutos 18 segundos
+Okay.
+A
+
+Abraham
+0 200:20
+Abraham 0 minutos 20 segundos
+Entonces, este, yo perdí que estudiar con nosotros.
+
+Abner Trujillo
+0 250:25
+Abner Trujillo 0 minutos 25 segundos
+Sí, lo recuerdo. Sí, tuvimos al día el gusto en una sesión. No cruzamos muchas palabras, pero bueno, creo que en este, en estas oportunidades ya estaremos ahí ya trabajando más de la mano con él. Perfecto.
+AM
+
+Ana Maria
+0 260:26
+Ana Maria 0 minutos 26 segundos
+And it.
+A
+
+Abraham
+0 260:26
+Abraham 0 minutos 26 segundos
+A ti.
+AM
+Ana Maria
+0 minutos 37 segundos0:37
+Ana Maria 0 minutos 37 segundos
+Okey.
+Abner Trujillo 53 minutos 50 segundos
+Así es, sí.
+Abner Trujillo 53 minutos 52 segundos
+Así funcionaría, esa sería la lógica justo.
+AM
+Ana Maria
+53 minutos 56 segundos53:56
+Ana Maria 53 minutos 56 segundos
+O K, de acuerdo hasta ahorita, honestamente, hasta ahorita lo tengo claro cómo va a funcionar este esa parte, pero o K para tenerlo claro y poder hablar con los usuarios, pero ya después de tus indicaciones, gracias.
+
+Abner Trujillo
+54 minutos 3 segundos54:03
+Abner Trujillo 54 minutos 3 segundos
+Okay.
+Abner Trujillo 54 minutos 8 segundos
+Sí, primero tenemos que trabajar todo lo que hay por detrás para dejarla justamente preparada y para eso, pues obviamente necesitamos tener una sesión para revisar exactamente qué actividades son las que necesitan o qué es lo que hacen hoy por hoy para justamente documentar todo su trabajo, ¿no? Y ya con eso entonces.
+Abner Trujillo 54 minutos 28 segundos
+Preparar la configuración de la aplicación móvil. Muy bien, entonces, pues bueno.
+Abner Trujillo 54 minutos 35 segundos
+Creo que ahorita ya por el tiempo que tenemos de programada de la sesión, la idea sería que pudiéramos programar una nueva sesión una vez que tú ya nos digas si vámonos con esta prioridad que es la aplicación móvil y de ahí partamos para conocer ese proceso. Primero no que nos expliquen cómo funciona hoy por hoy, qué es lo que hacen los usuarios.
+Abner Trujillo 54 minutos 57 segundos
+Y ya con eso nosotros empezar a documentarlo, no saber estos son los pasos, esto es lo que no debemos de omitir, esto tiene aquí, no sé, voy a decir una locura, no, esto tiene una regla, esto tiene ciertos pasos que no se debe de omitir y eso es lo que esperaríamos al momento de hacer la configuración en la aplicación móvil.
+Abner Trujillo 55 minutos 18 segundos
+Este Entonces quedaría pendiente eso, saber si ese va a ser nuestro punto número uno y ya sea eso, pues programar esa sesión para conocer el proceso. Si no va a ser la prioridad y resulta que vamos a hacerlo como tenemos aquí plasmados los objetivos. Igual sería tener una sesión de entendimiento de ese proceso para que igual de esa forma podamos nosotros documentar.
+Abner Trujillo 55 minutos 42 segundos
+el cómo está y o por supuesto el cómo debería ya de quedar no con los cambios que ustedes están solicitando. Así es como lo estaríamos trabajando. Entonces no sé si cuándo podríamos hacer esa sesión, cuándo tendrían disponibilidad para comenzar a hacer estas sesiones.
+AM
+Ana Maria
+56 minutos 2 segundos56:02
+Ana Maria 56 minutos 2 segundos
+Te comento de inicio, este ya le escribí a Claudia, ya me leyó ahorita en un rato que me responda. Yo creo que sí va a ser necesario poner este punto 5 como primordial o como primer punto a atacar. Sí, entonces este ya nada más ahorita que me confirme cómo están, yo te aviso en un rato.
+
+Abner Trujillo
+56 minutos 17 segundos56:17
+Abner Trujillo 56 minutos 17 segundos
+Okay, sí.
+AM
+Ana Maria
+56 minutos 23 segundos56:23
+Ana Maria 56 minutos 23 segundos
+¿Y esta sesión que me dices sería, perdón, para el punto 3, verdad? Para ya conocer cómo está todo lo demás.
+
+Abner Trujillo
+56 minutos 33 segundos56:33
+Abner Trujillo 56 minutos 33 segundos
+Me gustaría que si digo, si te confirman con este punto uno, comenzáramos con este proceso primero, entonces ajá, sería con ese. Si en dado caso ya dices no comencemos con ese y nos vamos ahora sí al punto 2, que es la captura y gestión de pedidos, pues entonces ya enfocamos los esfuerzos en las sesiones para conocer.
+AM
+Ana Maria
+56 minutos 37 segundos56:37
+Ana Maria 56 minutos 37 segundos
+Ajá, ajá.
+Ana Maria 56 minutos 40 segundos
+Okay, okay.
+Ana Maria 56 minutos 51 segundos
+Okay.
+
+Abner Trujillo
+56 minutos 55 segundos56:55
+Abner Trujillo 56 minutos 55 segundos
+¿Cómo funciona y qué es lo que esperamos, sale?
+AM
+Ana Maria
+56 minutos 57 segundos56:57
+Ana Maria 56 minutos 57 segundos
+Okay.
+Ana Maria 56 minutos 59 segundos
+De acuerdo, bueno, entonces si te parece bien, dame oportunidad que responda Claudia y en la tarde definimos bien. Sabes que nos vamos con el uno, lo concluimos y avanzamos con el siguiente.
+
+Abner Trujillo
+57 minutos 9 segundos57:09
+Abner Trujillo 57 minutos 9 segundos
+Perfecto, está bien. Y de todos modos, en un rato les paso la liga del repositorio. Sí, adelante.
+AM
+Ana Maria
+57 minutos 11 segundos57:11
+Ana Maria 57 minutos 11 segundos
+OK, disculpa.
+Ana Maria 57 minutos 16 segundos
+De acuerdo, nada más la insistencia, el punto que ahorita ya es el cuatro, no se puede llevar ahorita a cabo, aunque proceda o no el la modalidad offline.
+
+Abner Trujillo
+57 minutos 31 segundos57:31
+Abner Trujillo 57 minutos 31 segundos
+¿Podríamos empezar a revisar las integraciones de forma paralela, o sea, como para ir teniendo conocimientos primero que haya hecho? ¿Cómo está esa comunicación? Y ya, pues igual podríamos irlo también este revisando con el ingeniero, no, pero sí, pero considero que si.
+AM
+Ana Maria
+57 minutos 36 segundos57:36
+Ana Maria 57 minutos 36 segundos
+Mhm.
+Ana Maria 57 minutos 46 segundos
+Mhm.
+
+Abner Trujillo
+57 minutos 51 segundos57:51
+Abner Trujillo 57 minutos 51 segundos
+Si la aplicación móvil es más, este, digamos como ahorita como el punto más importante, si enfocar un poco más los esfuerzos, digo ya cuando lleguemos a la parte de la captura, la gestión, la búsqueda y todo eso al final del día, cuando hagamos los cambios sí o sí tenemos que llegar ya directamente a ver qué información estaría faltando en estas integraciones, si es que así falta, no realmente ahí no.
+AM
+Ana Maria
+57 minutos 57 segundos57:57
+Ana Maria 57 minutos 57 segundos
+Mhm.
+
+Abner Trujillo
+58 minutos 16 segundos58:16
+Abner Trujillo 58 minutos 16 segundos
+debería de haber tanto problema, de acuerdo a mi experiencia, lo que he vivido con otros clientes, no creo que sea tanto el problema, no es que lo minimicen y mucho menos, pero la aplicación móvil sí conlleva un poco más de trabajo y más de atención, porque son todos los datos que ustedes hoy por hoy manejan y por supuesto les afecta mucho en la operación.
+AM
+Ana Maria
+58 minutos 26 segundos58:26
+Ana Maria 58 minutos 26 segundos
+Okay.
+Ana Maria 58 minutos 32 segundos
+Ah.
+Ana Maria 58 minutos 35 segundos
+Yeah.
+Ana Maria 58 minutos 37 segundos
+De acuerdo, o k de acuerdo, entonces este pues ya nada más. Espero que me responda Claudia, porque sí, si estamos en esa parte del mes gratuito, pues yo creo que ya llevamos más de medio mes, si no es que ya concluyó y ya si son las licencias fijas, pues ya para este saberlo para ya hacer uso de eso, ¿no?
+
+Abner Trujillo
+58 minutos 38 segundos58:38
+Abner Trujillo 58 minutos 38 segundos
+Sí.
+Abner Trujillo 58 minutos 52 segundos
+Okay.
+AM
+Ana Maria
+58 minutos 58 segundos58:58
+Ana Maria 58 minutos 58 segundos
+Porque sí, también estaba ahí como prioridad y la urgencia de tener esas licencias. Entonces lo demás, como sea, estamos funcionando, ya lo atacaremos en el siguiente paso, va.
+
+Abner Trujillo
+58 minutos 58 segundos58:58
+Abner Trujillo 58 minutos 58 segundos
+Exacto.
+Abner Trujillo 59 minutos 4 segundos
+Justo.
+Abner Trujillo 59 minutos 10 segundos
+Es correcto, muy bien. Bueno, pues entonces así quedamos. Voy a comenzar a generar el sandbox, les aviso cuando ya quede y también les paso la liga del repositorio para que puedan acceder a lo que vayamos ya entregando en estas presentaciones.
+AM
+Ana Maria
+59 minutos 12 segundos59:12
+Ana Maria 59 minutos 12 segundos
+Ya perdóname.
+Ana Maria 59 minutos 28 segundos
+De acuerdo, nada más rápido, este Abraham, puedes abrir ahí en el chat, poner tu número telefónico y tu correo electrónico para que lo tenga Abner, por favor.
+A
+Abraham
+59 minutos 32 segundos59:32
+Abraham 59 minutos 32 segundos
+Snap for the number of Delhi.
+Abraham 59 minutos 38 segundos
+Enseguida para que tengas también ahí el.
+AM
+Ana Maria
+59 minutos 39 segundos59:39
+Ana Maria 59 minutos 39 segundos
+Ya para que para que tengas también ahí el contexto, Arnold.
+
+Abner Trujillo
+59 minutos 43 segundos59:43
+Abner Trujillo 59 minutos 43 segundos
+sí, está bien.
+AM
+Ana Maria
+59 minutos 44 segundos59:44
+Ana Maria 59 minutos 44 segundos
+Bueno, y esta ofer también va.
+
+Abner Trujillo
+59 minutos 46 segundos59:46
+Abner Trujillo 59 minutos 46 segundos
+sí.
+Abner Trujillo 59 minutos 49 segundos
+De acuerdo.
+Abner Trujillo 59 minutos 55 segundos
+Muy bien, entonces voy a dejar de grabar.
+AM
+Ana Maria
+1 hora1:00:00
+Ana Maria 1 hora
+De acuerdo.
+
+Abner Trujillo
+1 hora 10 segundos1:00:10
+Abner Trujillo 1 hora 10 segundos
+Listo, esta grabación también la voy a la voy a subir ahí al repositorio.
+
+El contenido generado por IA puede ser incorrecto
+
+Abner Trujillo inició la transcripción
+
+Abner Trujillo
+0 minutos 4 segundos0:04
+Abner Trujillo 0 minutos 4 segundos
+O K, ya estamos ahora sí, quiero aprovechar igual para presentarles otra cara importante de nuestro equipo. Tenemos con nosotros a Manuel González, igual es especialista en Salesforce en varias nubes, entre ellas también la parte de Consumer Goods y justamente lo que queremos hacer en esta sesión, Ana María Ingeniero, es.
+Abner Trujillo 0 minutos 23 segundos
+Conocer, primero que nada, cómo hacen este proceso a través de su aplicación móvil, entendiendo con lo que tienen. Número uno, ¿por qué? Porque necesitamos saber que de todo eso que ustedes hacen hoy por hoy lo podemos replicar ahora en esta nueva aplicación de Consumer Woods offline. Bueno, que ese es el objetivo, ¿no? Entonces, justo por eso se encuentra aquí también Manuel y Cristofer, que ya lo conocían de sesiones anteriores.
+Abner Trujillo 0 minutos 48 segundos
+Como para que entre los 3 también podamos ver todos los, digamos, todas esas capacidades que hoy ustedes utilizan tanto para desde hacer el paso uno hasta, digamos, ya cerrar la actividad dentro de la aplicación móvil, como lo manejan el día de hoy con el licenciamiento que tenían. Y de este lado nosotros ya con eso empezar a plantear cómo vamos a hacer este cambio ahora con la aplicación de.
+Abner Trujillo 1 minuto 10 segundos
+Consumer goods, justo ese es la el objetivo de esta sesión.
+AM
+
+Ana Maria
+1 minuto 17 segundos1:17
+Ana Maria 1 minuto 17 segundos
+De acuerdo, adelante, mucho gusto, Manuel, bienvenida.
+
+Abner Trujillo
+1 minuto 20 segundos1:20
+Abner Trujillo 1 minuto 20 segundos
+Entonces.
+MG
+
+Manuel Gonzalez
+1 minuto 23 segundos1:23
+Manuel Gonzalez 1 minuto 23 segundos
+Muchísimo gusto, Ana María, a Marlon, pero el señor Abraham, sí, ya por el seudónimo, por el nombre artístico. Un gusto estar aquí con ustedes y aprovechando este espacio, pues agradecidos para que nos puedan dar mayor contexto.
+AM
+
+Ana Maria
+1 minuto 23 segundos1:23
+Ana Maria 1 minuto 23 segundos
+O.
+Ana Maria 1 minuto 26 segundos
+Hello!
+
+Abner Trujillo
+1 minuto 27 segundos1:27
+Abner Trujillo 1 minuto 27 segundos
+Es Abraham, Abraham, ingeniero Abraham, sí.
+Ana Maria 1 hora 59 minutos 36 segundos
+Sí, si no es que a lo mejor hasta me quedo muy corta, pero me gustaría mejor sacar el dato, ser más precisa en eso y este comentárselos. Se lo consulto ahorita, este lo de las visitas tiene la persona que saca el reporte por Excel, lo saco rapidísimo y se lo subo en el grupo para comentarles cuántas y denme oportunidad de revisar las cotizaciones.
+MG
+Manuel Gonzalez
+1 hora 59 minutos 56 segundos1:59:56
+Manuel Gonzalez 1 hora 59 minutos 56 segundos
+Perfecto y el volumen de clientes y nuevos prospectos o nuevos clientes que van llegando también más o menos.
+AM
+Ana Maria
+1 hora 59 minutos 58 segundos1:59:58
+Ana Maria 1 hora 59 minutos 58 segundos
+Es.
+Ana Maria 2 horas 4 segundos
+Ok, de clientes tenemos una cartera como de.
+Ana Maria 2 horas 11 segundos
+Bueno, es que el folio va en el 10000, ponle 11000 clientes, pero no recuerdo ahorita claro si están los 11000 o fue ya folios que fueron asignando. Entonces dame oportunidad, lo reviso ahorita también este para ver cuántos clientes.
+Ana Maria 2 horas 29 segundos
+Divos son de prospectos, pues yo creo que esos sí son muy pocos, van saliendo en promedio a la mejor unos 3 cuatro este de forma mensual.
+MG
+Manuel Gonzalez
+2 horas 41 segundos2:00:41
+Manuel Gonzalez 2 horas 41 segundos
+Perfecto, muy bien. O sea, desde ese universo de 11000, no todos están activos. ¿Cierto? Es lo que me menciona o k.
+AM
+Ana Maria
+2 horas 42 segundos2:00:42
+Ana Maria 2 horas 42 segundos
+Ajá.
+Ana Maria 2 horas 47 segundos
+Ajá.
+Ana Maria 2 horas 49 segundos
+Así es, o sea, sí están activos en la base de datos, sí, toda la base de datos, pero que tengan movimientos reales o frecuentes, este pues no son todos.
+MG
+Manuel Gonzalez
+2 horas 1 minuto 2 segundos2:01:02
+Manuel Gonzalez 2 horas 1 minuto 2 segundos
+Perfecto, muy bien, muchas gracias.
+AM
+Ana Maria
+2 horas 1 minuto 3 segundos2:01:03
+Ana Maria 2 horas 1 minuto 3 segundos
+Así es, sí.
+Ana Maria 2 horas 1 minuto 6 segundos
+Al contrario.
+
+Abner Trujillo
+2 horas 1 minuto 7 segundos2:01:07
+Abner Trujillo 2 horas 1 minuto 7 segundos
+Perfecto, pues entonces quedamos pendientes ahí de esa información. Nosotros hacemos Team Back y nos estaríamos viendo entonces el miércoles a las 12:00.
+AM
+Ana Maria
+2 horas 1 minuto 17 segundos2:01:17
+Ana Maria 2 horas 1 minuto 17 segundos
+Ajá.
+MG
+Manuel Gonzalez
+2 horas 1 minuto 17 segundos2:01:17
+Manuel Gonzalez 2 horas 1 minuto 17 segundos
+Altos.
+
+Abner Trujillo
+2 horas 1 minuto 19 segundos2:01:19
+Abner Trujillo 2 horas 1 minuto 19 segundos
+Perfecto.
+AM
+Ana Maria
+2 horas 1 minuto 19 segundos2:01:19
+Ana Maria 2 horas 1 minuto 19 segundos
+O K, de acuerdo, miércoles a las 12:00, ahorita lo anotamos, ¿verdad?
+
+Abner Trujillo
+2 horas 1 minuto 23 segundos2:01:23
+Abner Trujillo 2 horas 1 minuto 23 segundos
+Sí, les mando más tarde la invitación para que lo tengan ahí en su calendario. Perfectísimo, pues muchas gracias, Ana María, ingeniero, que estén bien, hasta luego.
+AM
+Ana Maria
+2 horas 1 minuto 26 segundos2:01:26
+Ana Maria 2 horas 1 minuto 26 segundos
+Sí.
+Ana Maria 2 horas 1 minuto 28 segundos
+De acuerdo, o K, gracias a ustedes por todo este tiempo, estamos en contacto, hasta luego.
+MG
+Manuel Gonzalez
+2 horas 1 minuto 31 segundos2:01:31
+Manuel Gonzalez 2 horas 1 minuto 31 segundos
+Muchas gracias, excelente día, mucho gusto, un abrazo grande, chao.
+MM
+Marlon Maco
+2 horas 1 minuto 34 segundos2:01:34
+Marlon Maco 2 horas 1 minuto 34 segundos
+Gracias.
+AM
+Ana Maria
+2 horas 1 minuto 36 segundos2:01:36
+Ana Maria 2 horas 1 minuto 36 segundos
+Well, man.
+
+Abner Trujillo
+2 horas 1 minuto 37 segundos2:01:37
+Abner Trujillo 2 horas 1 minuto 37 segundos
+Hasta luego.
+MM
+Marlon Maco
+2 horas 1 minuto 37 segundos2:01:37
+Marlon Maco 2 horas 1 minuto 37 segundos
+No.
+
+Abner Trujillo detuvo la
+
+Abner Trujillo
+0 minutos 4 segundos0:04
+Abner Trujillo 0 minutos 4 segundos
+Y ahora sí, listo, si gustas, comenzamos, Manuel.
+Abner Trujillo 0 minutos 10 segundos
+Estás en.
+MG
+
+Manuel Gonzalez
+0 minutos 11 segundos0:11
+Manuel Gonzalez 0 minutos 11 segundos
+Buen punto. Muchas gracias por el espacio, por esta sesión y como lo comentábamos desde la revisión que tuvimos hace unos días, vamos a darle un recorrido de forma general lo que hoy en día tenemos con CG.
+Manuel Gonzalez 0 minutos 33 segundos
+Con consumer goods y sobre todo las ventajas que vamos a tener con estas funcionalidades que se estarían agregando a Grupo Mako y que ustedes ya las consideraron en su momento con el account and execute de Salesforce y pues hay que ir viendo cómo se puede darle ese seguimiento y sobre todo de.
+Manuel Gonzalez 0 minutos 53 segundos
+Esto lo realizamos de forma general, ya más adelante lo estaríamos viendo más a detalle con ciertos casos de uso, con un poquito más este enfocado en sus productos, etcétera. O ya lo veríamos más adelante al a nivel proyecto, pues aquí voy a compartirles mi pantalla aquí.
+Manuel Gonzalez 1 minuto 14 segundos
+Pon, dame un segundito.
+Manuel Gonzalez 1 minuto 52 segundos
+¿Y si me pueden confirmar si ya ven mi pantalla?
+MM
+
+Marlon Maco
+1 minuto 58 segundos1:58
+Marlon Maco 1 minuto 58 segundos
+Sí.
+MG
+
+Manuel Gonzalez
+2 minutos 1 segundo2:01
+Manuel Gonzalez 2 minutos 1 segundo
+Perfecto, deme un segundito.
+AR
+Ana Maria Ruiz
+2 minutos 1 segundo2:01
+Ana Maria Ruiz 2 minutos 1 segundo
+Sí, adelante se ve.
+MG
+Manuel Gonzalez
+1 hora 53 segundos1:00:53
+Manuel Gonzalez 1 hora 53 segundos
+A ver.
+Manuel Gonzalez 1 hora 56 segundos
+¿Lunes es 20, verdad?
+RF
+Rodrigo Fernandez
+1 hora 58 segundos1:00:58
+Rodrigo Fernandez 1 hora 58 segundos
+Ajá.
+
+Abner Trujillo
+1 hora 59 segundos1:00:59
+Abner Trujillo 1 hora 59 segundos
+20.
+MG
+Manuel Gonzalez
+1 hora 59 segundos1:00:59
+Manuel Gonzalez 1 hora 59 segundos
+Sí, por mí, sin inconvenientes, no sé cómo andas tú Abner.
+
+Abner Trujillo
+1 hora 1 minuto 4 segundos1:01:04
+Abner Trujillo 1 hora 1 minuto 4 segundos
+Yo tengo una capacitación a esa hora.
+Abner Trujillo 1 hora 1 minuto 8 segundos
+Y.
+Abner Trujillo 1 hora 1 minuto 11 segundos
+Pero sí digo, puedo ahí estar en, o sea, no necesariamente tengo que estar al principio, entonces podría acompañar también aquí. Lo que me interesa es que aquí este el equipo también tenga como esta seguridad, ¿no? Entonces por ahí puedo ahí mover un poco la agenda también, no hay problema.
+MG
+Manuel Gonzalez
+1 hora 1 minuto 25 segundos1:01:25
+Manuel Gonzalez 1 hora 1 minuto 25 segundos
+Perfecto.
+Manuel Gonzalez 1 hora 1 minuto 29 segundos
+Listo, entonces ahí nos podrías ayudar Abner a agendar unas la segunda sesión para el lunes a la 1:00 de la tarde.
+
+Abner Trujillo
+1 hora 1 minuto 32 segundos1:01:32
+Abner Trujillo 1 hora 1 minuto 32 segundos
+Sí.
+Abner Trujillo 1 hora 1 minuto 35 segundos
+Tip, cheese.
+Abner Trujillo 1 hora 1 minuto 38 segundos
+De acuerdo, sí, sin problema, yo les mando la invitación.
+Abner Trujillo 1 hora 1 minuto 43 segundos
+Perfecto equipo, pues este sí, les agradecemos.
+MG
+Manuel Gonzalez
+1 hora 1 minuto 44 segundos1:01:44
+Manuel Gonzalez 1 hora 1 minuto 44 segundos
+Listo, muchísimas gracias.
+Manuel Gonzalez 1 hora 1 minuto 47 segundos
+Y.
+AR
+Ana Maria Ruiz
+1 hora 1 minuto 50 segundos1:01:50
+Ana Maria Ruiz 1 hora 1 minuto 50 segundos
+Al contrario, gracias a ustedes estamos al pendiente. Si requieren mayor información o algo más, pues ahí estamos al orden.
+RF
+Rodrigo Fernandez
+1 hora 1 minuto 50 segundos1:01:50
+Rodrigo Fernandez 1 hora 1 minuto 50 segundos
+Entonces, gracias a ti, al pendientes y me tienen daño.
+
+Abner Trujillo
+1 hora 1 minuto 53 segundos1:01:53
+Abner Trujillo 1 hora 1 minuto 53 segundos
+Fit.
+MM
+Marlon Maco
+1 hora 1 minuto 54 segundos1:01:54
+Marlon Maco 1 hora 1 minuto 54 segundos
+Y si.
+RF
+Rodrigo Fernandez
+1 hora 1 minuto 56 segundos1:01:56
+Rodrigo Fernandez 1 hora 1 minuto 56 segundos
+Ahí estamos hablando.
+
+Abner Trujillo
+1 hora 2 minutos1:02:00
+Abner Trujillo 1 hora 2 minutos
+Gracias, Ana María.
+MG
+Manuel Gonzalez
+1 hora 2 minutos 1 segundo1:02:01
+Manuel Gonzalez 1 hora 2 minutos 1 segundo
+Muchas gracias, Anita. Muchas gracias, equipo. Hasta luego. Hasta luego. Gracias. Bye.
+MM
+Marlon Maco
+1 hora 2 minutos 1 segundo1:02:01
+Marlon Maco 1 hora 2 minutos 1 segundo
+Gracias.
+
+Abner Trujillo
+1 hora 2 minutos 2 segundos1:02:02
+Abner Trujillo 1 hora 2 minutos 2 segundos
+Rodrigo.
+RF
+Rodrigo Fernandez
+1 hora 2 minutos 3 segundos1:02:03
+Rodrigo Fernandez 1 hora 2 minutos 3 segundos
+Gracias, que estén muy bien.
+
+Abner Trujillo
+1 hora 2 minutos 4 segundos1:02:04
+Abner Trujillo 1 hora 2 minutos 4 segundos
+Ingeniero, hasta luego, buena tarde.
+MG
+Manuel Gonzalez
+1 hora 2 minutos 4 segundos1:02:04
+Manuel Gonzalez 1 hora 2 minutos 4 segundos
+Hacer roto, chao, bye.
+
+Abner Trujillo detu
+
+El contenido generado por IA puede ser incorrecto
+
+Abner Trujillo inició la transcripción
+
+Abner Trujillo
+0 minutos 4 segundos0:04
+Abner Trujillo 0 minutos 4 segundos
+En este momento ya podemos comenzar, Manu, muchas gracias.
+MG
+
+Manuel Gonzalez
+0 minutos 12 segundos0:12
+Manuel Gonzalez 0 minutos 12 segundos
+Perfecto, pues muchísimas gracias. . Espero que tengan un excelente inicio de semana. Muy buena tarde para todos y vamos a continuar de acuerdo a nuestro journey que estábamos revisando en la parte móvil. Entonces voy a nuevamente a mostrar mi aplicación y para que demos el seguimiento correspondiente y veamos.
+Manuel Gonzalez 0 minutos 32 segundos
+Algunos ejemplos del potencial que tenemos con la aplicación de CG. Entonces deme un segundito y voy a mostrar mi aplicación, entonces aquí estamos.
+Manuel Gonzalez 1 minuto 5 segundos
+Ahí me pueden confirmar si ya están viendo mi aplicativo móvil.
+RF
+
+Rodrigo Fernandez
+1 minuto 11 segundos1:11
+Rodrigo Fernandez 1 minuto 11 segundos
+Ya lo vemos.
+AR
+
+Ana Maria Ruiz
+1 minuto 12 segundos1:12
+Ana Maria Ruiz 1 minuto 12 segundos
+sí se ve.
+MM
+
+Marlon Maco
+1 minuto 13 segundos1:13
+Marlon Maco 1 minuto 13 segundos
+Jim.
+MG
+
+Manuel Gonzalez
+1 minuto 13 segundos1:13
+Manuel Gonzalez 1 minuto 13 segundos
+Perfecto, pues aquí abro mi aplicación de CG Cloud.
+Manuel Gonzalez 1 minuto 19 segundos
+Ahí ya me está haciendo mi actualización. ¿Se acuerdan que teníamos una actualización al inicio del día y otra a final del día? Esto sobre todo es para tener la integración entre Salesforce y la parte del RP, que en este caso vamos a.
+Manuel Gonzalez 1 minuto 38 segundos
+A gestionar y que nos va a permitir la actualización de clientes, listas de precios, productos, tema de pedidos, cotizaciones. Por ejemplo, si tenemos algunas promociones, seguimiento, entonces es lo que nos va a permitir que nuestro día a día.
+Abner Trujillo 51 minutos 25 segundos
+¿Por qué?
+AR
+Ana Maria Ruiz
+51 minutos 25 segundos51:25
+Ana Maria Ruiz 51 minutos 25 segundos
+Por mí, adelante, sí.
+
+Abner Trujillo
+51 minutos 27 segundos51:27
+Abner Trujillo 51 minutos 27 segundos
+Sí, porque recuerda que hay un periodo para poder hacer esa, como ese refresh de esos sandbox, no es como que podamos hacerlo cada semana, entonces creo, ahorita no recuerdo si son 25 o 30 días, no recuerdo este que hay entre cada periodo para poder hacer esa actualización, entonces pues yo sugeriría que fuera.
+AR
+Ana Maria Ruiz
+51 minutos 36 segundos51:36
+Ana Maria Ruiz 51 minutos 36 segundos
+Okay.
+
+Abner Trujillo
+51 minutos 49 segundos51:49
+Abner Trujillo 51 minutos 49 segundos
+Ya cuando ya empecemos ya a validar y migrar las funcionalidades.
+AR
+Ana Maria Ruiz
+51 minutos 54 segundos51:54
+Ana Maria Ruiz 51 minutos 54 segundos
+Okay.
+Ana Maria Ruiz 51 minutos 55 segundos
+De acuerdo ahí, pues sí, ya lo que ustedes vean consideren mejor, este yo nada más insisto en tener información más actualizada. Sí, y el otro punto, lo que les mencionaba hace un momento Abner, saber si vamos a requerir algo de zafiro.
+
+Abner Trujillo
+52 minutos52:00
+Abner Trujillo 52 minutos
+Mhm.
+Abner Trujillo 52 minutos 5 segundos
+Claro que sí, sí, de acuerdo.
+AR
+Ana Maria Ruiz
+52 minutos 15 segundos52:15
+Ana Maria Ruiz 52 minutos 15 segundos
+Para que vayamos viendo con hechos, porque igual y ya tienen ustedes todo y pues nos va a hacer falta ahí del lado de zafiro, desarrollo o algo.
+
+Abner Trujillo
+52 minutos 18 segundos52:18
+Abner Trujillo 52 minutos 18 segundos
+What?
+Abner Trujillo 52 minutos 24 segundos
+De acuerdo, sí, eso lo veo acá en la interna con crisis los chicos. Si necesitamos algo, este les envío correo con lo que necesitemos, pero sí necesitamos primero terminar de hacer esta exploración de la que les platicaba al inicio de la sesión, este ya con eso, con eso podemos saber qué necesitamos.
+AR
+Ana Maria Ruiz
+52 minutos 25 segundos52:25
+Ana Maria Ruiz 52 minutos 25 segundos
+Good thing.
+Ana Maria Ruiz 52 minutos 29 segundos
+Mhm.
+Ana Maria Ruiz 52 minutos 36 segundos
+De acuerdo.
+Ana Maria Ruiz 52 minutos 42 segundos
+Mhm.
+Ana Maria Ruiz 52 minutos 46 segundos
+De acuerdo y este nada más, por último, ahorita en el grupo te mando los datos de aquí del licenciado Rodrigo para que me hagas favor de agregarlo al grupo y también en el envío de las reuniones.
+RF
+Rodrigo Fernandez
+52 minutos 50 segundos52:50
+Rodrigo Fernandez 52 minutos 50 segundos
+Ya.
+Rodrigo Fernandez 52 minutos 51 segundos
+Yeah.
+
+Abner Trujillo
+52 minutos 58 segundos52:58
+Abner Trujillo 52 minutos 58 segundos
+Mhm.
+Abner Trujillo 53 minutos 1 segundo
+De acuerdo, sí, sin problema lo copiamos. Sí, hecho, pues muy, pues listo equipo, muchísimas gracias por el tiempo, seguimos en contacto y bueno, ahí estamos atentos en ambos lados para seguir con esta comunicación y con lo que esté haciendo falta.
+AR
+Ana Maria Ruiz
+53 minutos 2 segundos53:02
+Ana Maria Ruiz 53 minutos 2 segundos
+Ajá, incluirlo, por favor, hecho.
+Ana Maria Ruiz 53 minutos 6 segundos
+De acuerdo.
+Ana Maria Ruiz 53 minutos 20 segundos
+Perfecto a la orden.
+MM
+Marlon Maco
+53 minutos 21 segundos53:21
+Marlon Maco 53 minutos 21 segundos
+Sí, gracias, gracias a todos, bye, bye, chao.
+
+Abner Trujillo
+53 minutos 22 segundos53:22
+Abner Trujillo 53 minutos 22 segundos
+Muchísimas gracias a todos, buena tarde, hasta luego.
+MG
+Manuel Gonzalez
+53 minutos 22 segundos53:22
+Manuel Gonzalez 53 minutos 22 segundos
+Muchas gracias, excelente tarde, un abrazo.
+AR
+Ana Maria Ruiz
+53 minutos 22 segundos53:22
+Ana Maria Ruiz 53 minutos 22 segundos
+Gracias.
+Ana Maria Ruiz 53 minutos 24 segundos
+Hasta luego.
+Ana Maria Ruiz 53 minutos 27 segundos
+Ay.
+
+Abner Trujillo detuvo la transcripción

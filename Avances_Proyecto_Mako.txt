@@ -1,0 +1,38 @@
+REPORTE DE AVANCES - PROYECTO MAKO (CONSUMER GOODS CLOUD)
+----------------------------------------------------------
+PROGRESO GLOBAL ESTIMADO: 25%
+
+1. ANÃLISIS Y CONFIGURACIÃN DE ENTORNOS (COMPLETADO - 100%)
+- AnÃ¡lisis detallado de requerimientos y transcripciones de Mako.
+- ConexiÃ³n exitosa mediante SFDX a entornos MACOPROD y MACOSANDBOX.
+- CreaciÃ³n automatizada del usuario de pruebas (promotor@maco.com).
+- AsignaciÃ³n de licencias base (Direct Store Delivery y Retail Execution).
+- AsignaciÃ³n de Permisos TÃ©cnicos para uso de la app (ActionPlans, LightningRetailExecutionStarterPsl).
+- ResoluciÃ³n de bloqueos de seguridad: Indicaciones para desactivaciÃ³n de MFA (Multi-Factor Authentication) y bypass del error U1001 (limpieza de cachÃ© en dispositivo).
+
+2. CONFIGURACIÃN DE FLUJOS Y REGLAS EN SALESFORCE (EN PROCESO - 30%)
+- ConstrucciÃ³n y despliegue exitoso (Cero Errores) del candado de validaciÃ³n para obligar al Check-In.
+- Metadato desplegado: Campo `Tech_Check_In_Realizado__c` en el objeto Visita.
+- Metadato desplegado: Regla `Tech_Cierre_Visita_Requiere_CheckIn` en el objeto Visita.
+- AnÃ¡lisis arquitectÃ³nico de los objetos nativos Pedido (Order) y CotizaciÃ³n (Quote) para confirmar que cubren la necesidad de vista "Grid/PC" en la tablet usando el mÃ³dulo Advanced Order Management nativo.
+
+3. INTEGRACIÃN CON ERP ZAFIRO (PENDIENTE - 0%)
+- Pendiente de redactar el documento tÃ©cnico de APIs con estructuras JSON para sincronizar Clientes, Productos y Precios.
+
+ESTADO ACTUAL (ACTUALIZADO):
+- [COMPLETADO] Configuración base de Captura de Pedidos y Cotizaciones: Tipos de Registro y Plantillas (Order Templates) creados exitosamente en MACOSANDBOX.
+- [COMPLETADO] Plantillas de Partidas (Item Templates) creadas y asociadas exitosamente a las Plantillas de Pedido para habilitar la vista Grid.
+- [COMPLETADO] Error fatal de sincronización (U0000) resuelto. Mobile Offline activado y perfil asignado al usuario promotor@maco.com.
+4. HABILITACIÓN DE APLICACIÓN OFFLINE (MOBILE SYNC)
+- Diagnóstico de paquetes cgcloud y cgc_sync.
+- Validación exitosa de permisos y licencias del promotor.
+- Corrección de Visita (fechas y asignación a Tienda Mako Centro) para habilitar módulos en la App.
+- Creación de Surtido de Tienda (StoreAssortment) para habilitar módulo de Inventario y Pedidos.
+- Enriquecimiento de metadatos (Product Level, State, Plantilla y Descripción) a productos estándar para forzar su sincronización en la app offline.
+- Resolución del problema de 'pantallas en blanco' al configurar correctamente la data relacionada al Promotor.
+
+5. RESOLUCION DE VISIBILIDAD DE DATOS MAESTROS Y ARQUITECTURA MOVIL (COMPLETADO)
+- Correccion de Diccionario Picklists: Inyeccion manual de mapeos Phase__c y Priority__c en cgc_sync__Sync_Mobile_App_PL_Map__c para habilitar la visualizacion de la lista de Clientes (Customers).
+- Ajuste Arquitectonico de Interfaz (Campos Vacios): Se corrigio la visibilidad de Nombre, Direcciones, Telefonos y Correos que aparecian en blanco. Esto se logro implementando la triada de objetos nativos: Account + RetailStore + Contact. Se crearon tiendas (RetailStore) y contactos (Contact), enlazando el "PrimaryContactId" para que el motor de renderizado movil pudiera consumir los datos.
+- Reconfiguracion del Sync Engine: Se inyecto el fieldset 'cgcloud__MobilityRelevant' dentro del cgc_sync__Sync_Tracked_Object_Config__c de Account para forzar al motor a descargar los campos completos de la cuenta y no solo el Id.
+- Inyeccion de Open Hours (Horarios): Creacion de OperatingHours y TimeSlots (Lunes a Sabado) enlazados a Account y RetailStore para habilitar el modulo "Open Hours" en la app movil.

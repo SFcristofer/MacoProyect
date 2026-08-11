@@ -1,0 +1,41 @@
+REQUERIMIENTOS Y CONTEXTO OPERATIVO - GRUPO MAKO
+
+1. CONTEXTO DE LA OPERACIÓN ACTUAL (CÓMO OPERAN)
+- Ejecución en campo: Los usuarios tienen una app móvil actual donde realizan desde el paso 1 hasta el cierre de la visita. Existen reglas de negocio, secuencias y pasos que "no se deben omitir".
+- Sincronización de datos: Acostumbran sincronizar la aplicación dos veces al día: una al inicio de jornada y otra al final del día.
+- Cartera de Clientes: Base de datos histórica de ~11,000 clientes, aunque los que tienen movimientos reales/frecuentes son una fracción menor.
+- Generación de Prospectos: Volumen muy bajo, de 3 a 4 al mes.
+- Visitas y Cotizaciones: Manejan volúmenes medibles que el cliente controla mediante reportes en Excel (Ana María está pendiente de entregar las cifras exactas).
+
+2. REQUERIMIENTOS FUNCIONALES (QUÉ NECESITAN)
+A. Aplicación Móvil Offline/Online (Prioridad 1):
+- Replicar y adaptar su operación móvil actual en Salesforce CG Cloud Offline.
+- Habilitar la app con el licenciamiento "Account and Execute".
+- Configurar casos de uso hiper-enfocados en los productos específicos de Mako.
+- Forzar dentro de la app las reglas de validación (los pasos que no deben omitir en sus visitas).
+
+B. Captura y Gestión (Prioridad 2):
+- Implementar la funcionalidad de búsqueda, captura y gestión de pedidos y cotizaciones desde la aplicación.
+
+3. REQUERIMIENTOS DE INTEGRACIÓN Y ERP ("ZAFIRO")
+- Integración en paralelo: Sincronizar la app con su ERP (Zafiro) para que la información fluya sin fricciones.
+- Datos obligatorios a integrar entre Salesforce y Zafiro:
+  1. Clientes (Alta de prospectos y consulta de los ~11,000 históricos).
+  2. Listas de precios.
+  3. Catálogo de productos.
+  4. Pedidos.
+  5. Cotizaciones.
+  6. Promociones.
+- Requerimiento Inmediato para Zafiro: El equipo de Salesforce (Cris) debe realizar la exploración técnica y entregar a Ana María/Abraham un documento/correo detallando qué APIS, servicios o desarrollos específicos se van a solicitar al proveedor del ERP Zafiro.
+
+4. ESTRATEGIA DE IMPLEMENTACIÓN (CÓMO LO VAMOS A CREAR/ENTREGAR)
+- Etapa 1 (Levantamiento): Ejecución de la sesión técnica (Lunes 20, 1:00 PM) para mapear el "As-Is" (cómo funcionan hoy en campo) y definir el "To-Be".
+- Etapa 2 (Entorno de Trabajo): Entrega inmediata del repositorio de proyecto y creación del Sandbox de desarrollo inicial.
+- Etapa 3 (Arquitectura): Revisión de integraciones actuales con Abraham y envío de lista de requerimientos a Zafiro.
+- Etapa 4 (Desarrollo CG Cloud): Configuración de flujos, reglas obligatorias de visita, productos y habilitación de offline en Retail Execution.
+- Etapa 5 (Refresh de Datos Reales): Esperar a la fase de validación/migración para solicitar un "Refresh" del Sandbox. Esto para evitar quemar el límite de 25-30 días de Salesforce y asegurar que probarán con precios y clientes frescos.
+- Etapa 6 (Liberación): Migración a licencias fijas definitivas (abandonar el trial) y entrega funcional.
+
+5. ADMINISTRACIÓN Y GESTIÓN
+- Urgencia comercial: Validar estatus del mes gratuito vs licencias fijas.
+- Comunicación: Incluir obligatoriamente al Ing. Abraham y al Lic. Rodrigo Fernández en correos e invitaciones.

@@ -1,0 +1,1 @@
+SObject pkg = Database.query('SELECT Id, Name, (SELECT Id FROM AttachedContentDocuments) FROM cgc_sync__Sync_Mobile_App_Depl_Pkg__c WHERE Name = \\'SMADP-000005\\' LIMIT 1'); System.debug(JSON.serialize(pkg));

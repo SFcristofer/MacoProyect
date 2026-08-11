@@ -1,0 +1,231 @@
+📘 GUÍA TÉCNICA EXHAUSTIVA: CONFIGURACIÓN Y RESOLUCIÓN DE SINCRONIZACIÓN MÓVIL EN CONSUMER GOODS CLOUD (ERRORES U2001 Y U2005)
+
+Esta guía documenta, paso a paso y con comandos exactos, absolutamente todo el flujo técnico realizado para destrabar la aplicación móvil, desde la generación del paquete hasta el bypass de seguridad a nivel de campo.
+
+====================================================================
+FASE 1: HABILITACIÓN DEL PAQUETE DE DESPLIEGUE (DEPLOYMENT PACKAGE)
+====================================================================
+Problema Inicial: En el módulo "Deployment Packages", no aparecía el botón "Generate" ni las opciones habilitadas.
+Causa: El administrador no tenía configurado su registro de "User Settings" (Configuración de Usuario de CG Cloud), el cual es obligatorio para generar empaquetados.
+
+Paso 1.1: Creación del registro User Settings para el Administrador
+Para habilitar el empaquetado, tuvimos que asignar un "Tema" (Theme) y crear el registro de configuración.
+Acción realizada: Entramos a la pestaña "User Settings" y creamos un nuevo registro apuntando al usuario Administrador, asignando el tema predeterminado (`Mobile_App_Theme`).
+
+Paso 1.2: Generación del Deployment Package
+Una vez habilitado el botón, se generó el paquete en formato .zip, el cual compila toda la estructura de la base de datos para que la tablet sepa qué descargar.
+
+====================================================================
+FASE 2: CONFIGURACIÓN BASE DEL PROMOTOR Y CORRECCIÓN DEL ERROR U2001
+====================================================================
+Problema: La tablet llegaba al paso 3 ("Downloading Data") y lanzaba error U2001 (Error de Metadatos/Estructura).
+
+Paso 2.1: Asignación de Permission Sets Iniciales
+Ejecutamos comandos desde Salesforce CLI para asignarle al usuario promotor los permisos obligatorios de la aplicación.
+Comandos ejecutados:
+> sf org assign permset -n Sync_User -o MACOSANDBOX --on-behalf-of promotor@maco.com
+> sf org assign permset -n CGCloud_Retail_Sales_User -o MACOSANDBOX --on-behalf-of promotor@maco.com
+
+Paso 2.2: Despliegue de Metadatos Faltantes (Visitas)
+El error U2001 indicaba que la tablet no encontraba el objeto "Visit". Construimos y desplegamos los metadatos de Visitas hacia la Sandbox para habilitarlo.
+
+====================================================================
+FASE 3: CREACIÓN Y ASIGNACIÓN DE LA ORGANIZACIÓN DE VENTAS (SALES ORG)
+====================================================================
+Problema: La lógica de la aplicación móvil de Consumer Goods exige que todo usuario pertenezca a una "Sales Organization". Sin esto, la descarga falla porque no hay una "raíz" de datos.
+
+Paso 3.1: Creación del Script de Apex
+Creamos el archivo `assignSalesOrg.apex` para vincular a tu usuario (promotor@maco.com) con la Sales Org `0001` mediante el objeto puente `Sales Organization User`.
+
+Código del script (assignSalesOrg.apex):
+--------------------------------------------------
+User promotor = [SELECT Id FROM User WHERE Username = 'promotor@maco.com' LIMIT 1];
+cgcloud__Sales_Organization__c org = [SELECT Id FROM cgcloud__Sales_Organization__c WHERE cgcloud__Sales_Organization_Value__c = '0001' LIMIT 1];
+
+cgcloud__Sales_Organization_User__c orgUser = new cgcloud__Sales_Organization_User__c();
+orgUser.cgcloud__User__c = promotor.Id;
+orgUser.cgcloud__Sales_Organization__c = org.Id;
+insert orgUser;
+--------------------------------------------------
+
+Paso 3.2: Ejecución del Script
+Inyectamos el registro directamente en la base de datos usando:
+> sf apex run -f assignSalesOrg.apex -o MACOSANDBOX
+
+====================================================================
+FASE 4: DIAGNÓSTICO DEL ERROR U2005 (BLOQUEO DE PERMISOS DE OBJETO)
+====================================================================
+Problema: La tablet arrojaba U2005. Este es un error de seguridad genérico, por lo que tuvimos que escarbar en la base de datos de logs.
+
+Paso 4.1: Consulta del Sync Log (Extracción del error real)
+Ejecutamos SOQL para leer el último grito de auxilio de la tablet:
+> sf data query -q "SELECT cgc_sync__Message__c, cgc_sync__Details__c FROM cgc_sync__Sync_Mobile_App_Log__c ORDER BY CreatedDate DESC LIMIT 1" -o MACOSANDBOX
+
+Resultado oculto: "SYNCSecurityUtilObjectException: User does not have view permission on object: cgcloud__Account_Task__c"
+Esto significaba que al promotor se le estaba negando el acceso a "Tareas de Cuenta".
+
+Paso 4.2: Inyección de Permisos Maestros de Consumer Goods
+Asignamos los Permission Sets superiores para cubrir cualquier faltante de objetos:
+> sf org assign permset -n CGCloud_Retail_Hybrid_User -o MACOSANDBOX --on-behalf-of promotor@maco.com
+> sf org assign permset -n CGCloud_Retail_Route_Sales_User -o MACOSANDBOX --on-behalf-of promotor@maco.com
+
+Paso 4.3: Bypass Táctico (Elevación a Administrador)
+Para asegurar que NINGÚN otro objeto estuviera oculto, elevamos temporalmente el perfil del Promotor a Administrador del Sistema:
+> sf data update record -s User -w "Username='promotor@maco.com'" -v "ProfileId='00eal000003beo0AAA'" -o MACOSANDBOX
+
+====================================================================
+FASE 5: DIAGNÓSTICO DEL ÚLTIMO ERROR U2005 (FLS OCULTO DE FÁBRICA)
+====================================================================
+Problema: A pesar de ser Administrador, la tablet volvió a chocar en la sincronización.
+
+Paso 5.1: Segunda Consulta al Sync Log
+Volvimos a consultar los logs:
+> sf data query -q "SELECT cgc_sync__Message__c, cgc_sync__Details__c FROM cgc_sync__Sync_Mobile_App_Log__c ORDER BY CreatedDate DESC LIMIT 1" -o MACOSANDBOX
+
+Resultado oculto: "SYNCSecurityUtilFieldException: User does not have view permission on: OperatingHoursId field. On Object: Account"
+Causa: El campo 'OperatingHoursId' viene bloqueado a nivel de campo (FLS) de fábrica para todos, incluyendo administradores.
+
+Paso 5.2: Creación del Permission Set para Bypass de FLS
+Creamos manualmente el código XML de un Permission Set (`Mobile_FLS_Bypass.permissionset-meta.xml`) para forzar la lectura del campo:
+
+Código XML:
+--------------------------------------------------
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Account.OperatingHoursId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Mobile FLS Bypass</label>
+</PermissionSet>
+--------------------------------------------------
+
+Paso 5.3: Despliegue y Asignación del Bypass
+Subimos el XML a Salesforce y se lo asignamos al usuario:
+> sf project deploy start -d force-app/main/default/permissionsets/Mobile_FLS_Bypass.permissionset-meta.xml -o MACOSANDBOX
+> sf org assign permset -n Mobile_FLS_Bypass -o MACOSANDBOX --on-behalf-of promotor@maco.com
+
+====================================================================
+FASE 6: INICIALIZACIÓN EXITOSA
+====================================================================
+Con la Organización de Ventas configurada, los objetos liberados (Account Task) y los campos ocultos parchados (OperatingHoursId), la sincronización descargó la base de datos con éxito. La aplicación solicitó el PIN de seguridad local y aterrizó exitosamente en el Menú Principal (Your Day / About).
+
+====================================================================
+FASE 7: CONFIGURACIÓN DE DATOS DE PRUEBA Y DÍAS LABORALES
+====================================================================
+Problema: La aplicación no mostraba ninguna tarea ni visita para el día, ya que la base de datos estaba vacía.
+
+Paso 7.1: Habilitación de Días Laborales
+El motor de Consumer Goods exige que el promotor tenga configurados qué días trabaja. Actualizamos el registro de `Sales Organization User` para marcar de Lunes a Viernes como laborables (campos `cgcloud__Monday__c`, `cgcloud__Tuesday__c`, etc. a true).
+
+Paso 7.2: Inyección de Datos (Cuenta y Visita)
+Para poder hacer Check-in, necesitábamos una Tienda y una Visita agendada para "Hoy".
+Creamos un script de Apex (`createTestVisit.apex`) que:
+1. Crea una Cuenta ("Mako Tienda Matriz").
+2. Crea una Visita ligada a esa Cuenta y asignada al Promotor, con Fecha y Hora de inicio y fin para el día actual.
+
+====================================================================
+FASE 8: RESOLUCIÓN DE ERRORES DE INTEGRIDAD EN LA SINCRONIZACIÓN (SALES ORG Y TEMPLATES)
+====================================================================
+Problema: Al intentar inyectar la visita o sincronizar, la base de datos y la tablet arrojaron errores de integridad como "The Customer and the Visit must have the same Sales Org" y "No Sales_Organization_User__c record found for user!".
+
+Causa: La Cuenta recién creada ("Mako Tienda Matriz") no estaba ligada a la Organización de Ventas 0001.
+
+Paso 8.1: Actualización de la Plantilla de la Cuenta (Account Template)
+El campo `cgcloud__Sales_Org__c` en la Cuenta es una fórmula de solo lectura. Para que la cuenta adopte la Sales Org 0001, tuvimos que asignarle una "Plantilla de Cuenta" (Account Template) que perteneciera a esa Sales Org.
+> sf data update record -s Account -i [Id_De_La_Cuenta] -v "cgcloud__Account_Template__c='[Id_Del_Template_Customer_0001]'" -o MACOSANDBOX
+
+====================================================================
+FASE 9: RESOLUCIÓN DEL ERROR INTERNO 500 (APEX APPROVAL LOCK)
+====================================================================
+Problema: La tablet falló al descargar la información con el error "System.UnexpectedException: Apex approval lock/unlock api preference not enabled. HTTP Error: 500".
+
+Causa: Cuando CG Cloud sincroniza registros pesados, usa código Apex para bloquear (Lock) temporalmente los registros en la base de datos para que nadie más los edite. Esta función viene deshabilitada por defecto en Salesforce.
+
+Paso 9.1: Activación de la Preferencia de Bloqueo Apex (Lock/Unlock)
+Esta configuración se activa desde Salesforce Setup:
+1. Ir a Configuración (Setup).
+2. Buscar "Apex Settings" (Configuración de automatización de procesos).
+3. Activar la casilla "Enable record locking and unlocking in Apex" (Activar el bloqueo y desbloqueo de registros en Apex).
+4. Guardar.
+
+Con este paso completado, el motor de sincronización puede operar sin bloqueos y descargar finalmente la estructura de visitas y tiendas hacia el dispositivo móvil.
+
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+ F A S E   1 0 :   R E S O L U C I � N   D E   I N T E R F A Z   E N   B L A N C O   Y   P I C K L I S T S   ( M O B I L I T Y   S A L E S   O R G   E   I D I O M A ) 
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = 
+ P r o b l e m a :   L a   s i n c r o n i z a c i � n   m a r c a b a   � x i t o   p e r o   l a   i n t e r f a z   d e   l a   a p l i c a c i � n   s e   m o s t r a b a   c o m p l e t a m e n t e   e n   b l a n c o   ( s � l o   s e   v e � a n   l o s   b o t o n e s   s i n   t e x t o )   y   e l   l o g   d e   s i n c r o n i z a c i � n   a r r o j a b a   l o s   s i g u i e n t e s   e r r o r e s : 
+ -   \  
+ 0 0 0 0 0 4 9 5  
+ P i c k l i s t  
+ r e p o s i t o r y  
+ n o t  
+ i n i t i a l i z e d  
+ p r o p e r l y .  
+ N o  
+ t o g g l e  
+ v a l u e s  
+ l o a d e d . \ 
+ -   \ 0 0 0 0 0 4 7 3  
+ E r r o r  
+ w h i l e  
+ s y n c h r o n i z i n g  
+ d a t a .  
+ N o  
+ S a l e s _ O r g a n i z a t i o n _ U s e r _ _ c  
+ r e c o r d  
+ f o u n d  
+ f o r  
+ u s e r ! \ 
+ 
+ C a u s a : 
+ 1 .   I d i o m a   d e l   U s u a r i o :   E l   m o t o r   d e   C o n s u m e r   C l o u d   M � v i l   s o l o   t r a e   e l   d i c c i o n a r i o   e n   i n g l � s   ( \ e n _ U S \ )   p o r   d e f e c t o   e n   S a n d b o x e s .   S i   e l   u s u a r i o   t i e n e   s u   i d i o m a   e n   S a l e s f o r c e   c o m o   E s p a � o l   ( \ e s _ M X \ ) ,   l a   a p l i c a c i � n   n o   e n c u e n t r a   l a s   t r a d u c c i o n e s   y   l a   p a n t a l l a   s e   q u e d a   e n   b l a n c o ,   i n c a p a z   d e   r e n d e r i z a r   l o s   t e x t o s . 
+ 2 .   I d e n t i f i c a d o r   d e   S a l e s   O r g   e n   e l   U s u a r i o :   A u n q u e   e x i s t � a   e l   r e g i s t r o   p u e n t e   \ S a l e s _ O r g a n i z a t i o n _ U s e r _ _ c \ ,   l a   a p l i c a c i � n   m � v i l   v a l i d a   d i r e c t a m e n t e   q u e   e l   r e g i s t r o   d e l   U s u a r i o   d e   S a l e s f o r c e   t e n g a   l l e n o   e l   c a m p o   \ c g c l o u d _ _ M o b i l i t y _ S a l e s _ O r g _ _ c \   c o n   e l   s t r i n g   d e   l a   o r g a n i z a c i � n . 
+ 
+ P a s o   1 0 . 1 :   F o r z a r   I d i o m a   B a s e   ( I n g l � s ) 
+ P a r a   e v i t a r   q u e   e l   m o t o r   d e   r e n d e r i z a d o   c o l a p s a r a ,   c a m b i a m o s   e l   i d i o m a   d e l   p r o m o t o r   a   I n g l � s   d e s d e   l a   C L I : 
+ >   s f   d a t a   u p d a t e   r e c o r d   - s   U s e r   - w   \ U s e r n a m e = p r o m o t o r @ m a c o . c o m \   - v   \ L a n g u a g e L o c a l e K e y = e n _ U S \   - o   M A C O S A N D B O X 
+ 
+ P a s o   1 0 . 2 :   A s i g n a c i � n   d e   M o b i l i t y   S a l e s   O r g   a l   U s u a r i o 
+ I n y e c t a m o s   e l   v a l o r   e x p l � c i t o   \ 0 0 0 1 \   e n   e l   c a m p o   \ M o b i l i t y _ S a l e s _ O r g _ _ c \   d e l   r e g i s t r o   d e l   u s u a r i o .   E s t o   p e r m i t e   a   l a   a p l i c a c i � n   m � v i l   l o c a l i z a r   c o r r e c t a m e n t e   l o s   r e p o s i t o r i o s   d e   p i c k l i s t s   ( l i s t a s   d e s p l e g a b l e s )   d e   e s a   o r g a n i z a c i � n   y   e l i m i n a r   e l   e r r o r   d e   i n i c i a l i z a c i � n : 
+ >   s f   d a t a   u p d a t e   r e c o r d   - s   U s e r   - w   \ U s e r n a m e = p r o m o t o r @ m a c o . c o m \   - v   \ c g c l o u d _ _ M o b i l i t y _ S a l e s _ O r g _ _ c = 0 0 0 1 \   - o   M A C O S A N D B O X 
+  
+ 
+====================================================================
+FASE 11: RESOLUCION DE VISIBILIDAD DE CLIENTES (PICKLIST MAPPING CORRUPTION)
+====================================================================
+Problema: La aplicacion descargaba las cuentas, pero el modulo de "Customers" marcaba 0 registros y un error de base de datos "cgcloud__Phase__c no found".
+
+Causa: El motor de sincronizacion movil depende de una tabla puente llamada Sync_Mobile_App_PL_Map__c, que funciona como diccionario. Si este diccionario pierde mapeos por un cambio en metadatos, la tablet descarta los registros. En este caso, faltaba mapear Priority__c y Phase__c.
+
+Paso 11.1: Inyeccion Manual de Mapeos de Picklists
+Creamos un script de Apex para insertar directamente en cgc_sync__Sync_Mobile_App_PL_Map__c los registros faltantes para Priority__c (Account_Extension__c) y Phase__c (Account_Task__c).
+Tras la insercion, forzamos la ejecucion de la clase Batch de Salesforce: cgc_sync.PicklistAttributesMappingBatch para regenerar la cache.
+
+====================================================================
+FASE 12: RESOLUCION DE CAMPOS EN BLANCO EN LA INTERFAZ DE CUSTOMERS
+====================================================================
+Problema: Al entrar a los Detalles del Cliente en la App Movil, la mayoria de los campos (Nombre, Calle, Ciudad, Telefono, Email) estaban completamente en blanco.
+
+Causa 1: Falta de Registros Secundarios.
+La arquitectura de la App Movil de CG Cloud esta disenada para extraer la direccion de la Tienda (RetailStore), los datos de contacto del Contacto Principal (Contact), y la clasificacion comercial de Account_Extension__c. Nosotros solo habiamos creado Cuentas (Account).
+
+Paso 12.1: Creacion de Estructura de Tiendas
+Se diseno un script de Apex que genero registros de RetailStore y Contact para cada Account, asociando el Contacto como "PrimaryContactId" en la Tienda, y actualizando la Account_Extension__c con su Matchcode y Class Of Trade.
+
+Causa 2: Sync Engine desconfigurado.
+A pesar de tener los datos listos, el objeto cgc_sync__Sync_Tracked_Object_Config__c tenia su campo cgc_sync__Fieldset_Name_List__c como NULL para el objeto Account, lo que provocaba que el motor de sincronizacion SOLO descargara el Id de la cuenta e ignorara el resto de columnas.
+
+Paso 12.2: Actualizacion del Motor de Sincronizacion
+Mediante Apex, se inyecto el valor "cgcloud__MobilityRelevant" en el campo cgc_sync__Fieldset_Name_List__c para Account, Account_Extension__c y RetailStore, obligando al Sync Engine a empaquetar todos los campos del FieldSet para descargarlos al celular.
+
+====================================================================
+FASE 13: VISIBILIDAD DE HORARIOS (OPEN HOURS)
+====================================================================
+Problema: La pestana de "Open Hours" aparecia vacia.
+Causa: No existia un registro de OperatingHours asignado.
+
+Paso 13.1: Creacion de Horarios Operativos
+Se genero un registro de OperatingHours con TimeSlots de Lunes a Sabado. Luego, este Id se asigno a los campos OperatingHoursId tanto del Account como del RetailStore. Esto permitio que la aplicacion detectara y descargara la agenda de la tienda.

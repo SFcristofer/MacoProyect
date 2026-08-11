@@ -1,0 +1,13 @@
+Account acc = [SELECT Id, BillingStreet, BillingCity, BillingState, BillingCountry FROM Account WHERE Id = '001WD00000tLzooYAC' LIMIT 1];
+acc.BillingStreet = 'Av. Reforma 123';
+acc.BillingCity = 'Ciudad de Mexico';
+acc.BillingState = 'CDMX';
+acc.BillingCountry = 'Mexico';
+acc.BillingPostalCode = '06000';
+acc.ShippingStreet = 'Av. Reforma 123';
+acc.ShippingCity = 'Ciudad de Mexico';
+acc.ShippingState = 'CDMX';
+acc.ShippingCountry = 'Mexico';
+acc.ShippingPostalCode = '06000';
+update acc;
+System.debug('Address updated!');

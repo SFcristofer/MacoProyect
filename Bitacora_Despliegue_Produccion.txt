@@ -1,0 +1,36 @@
+BITÁCORA DE DESPLIEGUE A PRODUCCIÓN - PROYECTO MAKO (CONSUMER GOODS CLOUD)
+-------------------------------------------------------------------------
+Este documento registra cronológicamente todas las configuraciones, metadatos y desarrollos implementados en MACOSANDBOX que deberán ser migrados o replicados en el entorno de Producción.
+
+1. METADATOS (MIGRABLES VÍA METADATA API / CHANGE SET)
+------------------------------------------------------
+- Objeto: Visit
+  * Campo Personalizado: Tech_Check_In_Realizado__c (Tipo: Checkbox)
+  * Regla de Validación: Tech_Cierre_Visita_Requiere_CheckIn (Valida que el campo Check In sea TRUE para cerrar la visita).
+
+- Permission Sets (Conjuntos de Permisos):
+  * Bypass_MFA
+  * Mobile_FLS_Bypass
+
+2. CONFIGURACIÓN MANUAL / DATOS MAESTROS (REPLICAR MANUALMENTE O POR DATA LOADER)
+---------------------------------------------------------------------------------
+- Action Plans (Check-in/Check-out de Visitas):
+  * Creación de Action Plan Template (Plantilla de Plan de Acción) apuntando al objeto 'Visit' con ActionPlanType 'Industries'.
+  * Publicación de la plantilla (Status 'Final').
+  * Asignación del Action Plan a las Visitas.
+
+- Consumer Goods Cloud Offline App:
+  * Creación y asignación del Perfil de Mobile Offline al promotor en el objeto User Setting (cgcloud__User_Setting__c).
+  * Creación de la Organización de Ventas (0001) y asignación al promotor.
+
+- Asignación de Licencias y Permisos Nativos:
+  * Licencias: Direct Store Delivery, Retail Execution.
+  * Conjuntos de permisos de sistema: ActionPlans, LightningRetailExecutionStarterPsl.
+
+3. DESARROLLOS PENDIENTES DE IMPLEMENTACIÓN
+-------------------------------------------
+[ ] Action Plan Templates para habilitar flujos de Check-In/Check-Out.
+[ ] Habilitación de Advanced Order Management.
+[ ] Integración APIs con ERP Zafiro (Productos, Precios, Existencias, Clientes, Cotizaciones, Pedidos).
+
+(Última actualización: Archivo inicializado con el estatus base del entorno).

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vendedor__c</fullName>
+    <label>Vendedor</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>033 TIENDA VERACRUZ</fullName>
+                <default>false</default>
+                <label>033 TIENDA VERACRUZ</label>
+            </value>
+            <value>
+                <fullName>JORGE LUIS MARMAÑA</fullName>
+                <default>false</default>
+                <label>JORGE LUIS MARMAÑA</label>
+            </value>
+            <value>
+                <fullName>JOSE ANTONIO SANCHEZ</fullName>
+                <default>false</default>
+                <label>JOSE ANTONIO SANCHEZ</label>
+            </value>
+            <value>
+                <fullName>MOSTRADOR01</fullName>
+                <default>false</default>
+                <label>MOSTRADOR01</label>
+            </value>
+            <value>
+                <fullName>EDUARDO ROSAS</fullName>
+                <default>false</default>
+                <label>EDUARDO ROSAS</label>
+            </value>
+            <value>
+                <fullName>MOSTRADOR02</fullName>
+                <default>false</default>
+                <label>MOSTRADOR02</label>
+            </value>
+            <value>
+                <fullName>MARIO ADRIAN PONCE DE LEON</fullName>
+                <default>false</default>
+                <label>MARIO ADRIAN PONCE DE LEON</label>
+            </value>
+            <value>
+                <fullName>AUSCENCIO SALAZAR</fullName>
+                <default>false</default>
+                <label>AUSCENCIO SALAZAR</label>
+            </value>
+            <value>
+                <fullName>034 R-Pachuca / Tulancingo</fullName>
+                <default>false</default>
+                <label>034 R-Pachuca / Tulancingo</label>
+            </value>
+            <value>
+                <fullName>SILVIA AGUILAR</fullName>
+                <default>false</default>
+                <label>SILVIA AGUILAR</label>
+            </value>
+            <value>
+                <fullName>010 TIENDA PUEBLA</fullName>
+                <default>false</default>
+                <label>010 TIENDA PUEBLA</label>
+            </value>
+            <value>
+                <fullName>MARIA DEL ROCIO HERRERA</fullName>
+                <default>false</default>
+                <label>MARIA DEL ROCIO HERRERA</label>
+            </value>
+            <value>
+                <fullName>OSVALDO SANTOS</fullName>
+                <default>false</default>
+                <label>OSVALDO SANTOS</label>
+            </value>
+            <value>
+                <fullName>RUTA PENINSULA</fullName>
+                <default>false</default>
+                <label>RUTA PENINSULA</label>
+            </value>
+            <value>
+                <fullName>BEATRIZ MEDRANO</fullName>
+                <default>false</default>
+                <label>BEATRIZ MEDRANO</label>
+            </value>
+            <value>
+                <fullName>RUTA OAX-CHIAPAS</fullName>
+                <default>false</default>
+                <label>RUTA OAX-CHIAPAS</label>
+            </value>
+            <value>
+                <fullName>GUILLERMO BLANCAS</fullName>
+                <default>false</default>
+                <label>GUILLERMO BLANCAS</label>
+            </value>
+            <value>
+                <fullName>GLORIA DOMINGUEZ</fullName>
+                <default>false</default>
+                <label>GLORIA DOMINGUEZ</label>
+            </value>
+            <value>
+                <fullName>035 RUTA DEL BAJIO</fullName>
+                <default>false</default>
+                <label>035 RUTA DEL BAJIO</label>
+            </value>
+            <value>
+                <fullName>043 TIENDA CHAPULTEPEC</fullName>
+                <default>false</default>
+                <label>043 TIENDA CHAPULTEPEC</label>
+            </value>
+            <value>
+                <fullName>026 CORP. GERDAU</fullName>
+                <default>false</default>
+                <label>026 CORP. GERDAU</label>
+            </value>
+            <value>
+                <fullName>027 CORP.SIMEC</fullName>
+                <default>false</default>
+                <label>027 CORP.SIMEC</label>
+            </value>
+            <value>
+                <fullName>RUTA VER-TABASCO</fullName>
+                <default>false</default>
+                <label>RUTA VER-TABASCO</label>
+            </value>
+            <value>
+                <fullName>VTAS PAG WEB</fullName>
+                <default>false</default>
+                <label>VTAS PAG WEB</label>
+            </value>
+            <value>
+                <fullName>DANIEL ALBERTO LARA</fullName>
+                <default>false</default>
+                <label>DANIEL ALBERTO LARA</label>
+            </value>
+            <value>
+                <fullName>JOSE ARMANDO PACHECO</fullName>
+                <default>false</default>
+                <label>JOSE ARMANDO PACHECO</label>
+            </value>
+            <value>
+                <fullName>045 INDUSTRIA VERACRUZ</fullName>
+                <default>false</default>
+                <label>045 INDUSTRIA VERACRUZ</label>
+            </value>
+            <value>
+                <fullName>ISABEL ROSAS</fullName>
+                <default>false</default>
+                <label>ISABEL ROSAS</label>
+            </value>
+            <value>
+                <fullName>YAIR VERA</fullName>
+                <default>false</default>
+                <label>YAIR VERA</label>
+            </value>
+            <value>
+                <fullName>ALICIA MENDEZ</fullName>
+                <default>false</default>
+                <label>ALICIA MENDEZ</label>
+            </value>
+            <value>
+                <fullName>VTAS REDES SOCIALES</fullName>
+                <default>false</default>
+                <label>VTAS REDES SOCIALES</label>
+            </value>
+            <value>
+                <fullName>JESUS TETITLA</fullName>
+                <default>false</default>
+                <label>JESUS TETITLA</label>
+            </value>
+            <value>
+                <fullName>025 VENTAS CORP. VERACRUZ</fullName>
+                <default>false</default>
+                <label>025 VENTAS CORP. VERACRUZ</label>
+            </value>
+            <value>
+                <fullName>TAMTO / MESA GUILLERMO SEGUR</fullName>
+                <default>false</default>
+                <label>TAMTO / MESA GUILLERMO SEGUR</label>
+            </value>
+            <value>
+                <fullName>044 INDUSTRIA TECAMACHALCO</fullName>
+                <default>false</default>
+                <label>044 INDUSTRIA TECAMACHALCO</label>
+            </value>
+            <value>
+                <fullName>022 VENTAS CORP MONTERREY</fullName>
+                <default>false</default>
+                <label>022 VENTAS CORP MONTERREY</label>
+            </value>
+            <value>
+                <fullName>SERGIO ENRIQUE GONZALEZ</fullName>
+                <default>false</default>
+                <label>SERGIO ENRIQUE GONZALEZ</label>
+            </value>
+            <value>
+                <fullName>DAVID LUNA</fullName>
+                <default>false</default>
+                <label>DAVID LUNA</label>
+            </value>
+            <value>
+                <fullName>SOCORRO MAJAQUENI CUAQUENTZI</fullName>
+                <default>false</default>
+                <label>SOCORRO MAJAQUENI CUAQUENTZI</label>
+            </value>
+            <value>
+                <fullName>HEBER NOE LOPEZ</fullName>
+                <default>false</default>
+                <label>HEBER NOE LOPEZ</label>
+            </value>
+            <value>
+                <fullName>003 VENTAS CORP PUEBLA</fullName>
+                <default>false</default>
+                <label>003 VENTAS CORP PUEBLA</label>
+            </value>
+            <value>
+                <fullName>ANTONIO SALAMANCA</fullName>
+                <default>false</default>
+                <label>ANTONIO SALAMANCA</label>
+            </value>
+            <value>
+                <fullName>037 RUTA ZONA DEL NORTE</fullName>
+                <default>false</default>
+                <label>037 RUTA ZONA DEL NORTE</label>
+            </value>
+            <value>
+                <fullName>MIGUEL ANGEL  RENTERAL</fullName>
+                <default>false</default>
+                <label>MIGUEL ANGEL  RENTERAL</label>
+            </value>
+            <value>
+                <fullName>ANA MARIA DEL ROSARIO RUIZ</fullName>
+                <default>false</default>
+                <label>ANA MARIA DEL ROSARIO RUIZ</label>
+            </value>
+            <value>
+                <fullName>047 TIENDA QUERETARO</fullName>
+                <default>false</default>
+                <label>047 TIENDA QUERETARO</label>
+            </value>
+            <value>
+                <fullName>DAVID VAZQUEZ JIMENEZ</fullName>
+                <default>false</default>
+                <label>DAVID VAZQUEZ JIMENEZ</label>
+            </value>
+            <value>
+                <fullName>DAVID VAZQUEZ</fullName>
+                <default>false</default>
+                <label>DAVID VAZQUEZ</label>
+            </value>
+            <value>
+                <fullName>JOSE RAUL GARCIA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>JOSE RAUL GARCIA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

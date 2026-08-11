@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tech_Check_Out_Realizado__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Tech - Indica si el usuario realizó el check-out obligatorio al finalizar la visita.</description>
+    <externalId>false</externalId>
+    <label>Tech Check-Out Realizado</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

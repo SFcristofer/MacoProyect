@@ -1,0 +1,1 @@
+cgcloud.PostInstallDemoDataEndPoint.installDemoData();
