@@ -29,8 +29,274 @@ Este documento registra cronológicamente todas las configuraciones, metadatos y
 
 3. DESARROLLOS PENDIENTES DE IMPLEMENTACIÓN
 -------------------------------------------
-[ ] Action Plan Templates para habilitar flujos de Check-In/Check-Out.
-[ ] Habilitación de Advanced Order Management.
+[x] Action Plan Templates para habilitar flujos de Check-In/Check-Out.  (2026-08-16)
+[x] Habilitación de Advanced Order Management.  (ya estaba: Order Templates + Item Templates CG Cloud)
 [ ] Integración APIs con ERP Zafiro (Productos, Precios, Existencias, Clientes, Cotizaciones, Pedidos).
 
-(Última actualización: Archivo inicializado con el estatus base del entorno).
+
+4. CAMBIOS APLICADOS EN MACOSANDBOX EL 2026-08-16 (REPLICAR EN PRODUCCIÓN)
+--------------------------------------------------------------------------
+
+4.1 METADATA (MIGRABLE VÍA METADATA API)
+- 3 campos picklist custom sobre el objeto managed cgcloud__Picklist_Toggle_Addon__c.
+  Ruta: force-app/main/default/objects/cgcloud__Picklist_Toggle_Addon__c/fields/
+    * Dom_Prd_State__c          (valores 0-9)
+    * Dom_Prd_Status_Type__c    (valores 0-9)   <-- valores INFERIDOS, confirmar con Salesforce Support
+    * Dom_Bpa_Sales_Relevant__c (valores 0,1)
+  Motivo: la app móvil pedía los toggles DomPrdState, DomPrdStatusType y BpaSalesRelevant y no existían.
+  Patrón usado: el mismo del paquete para cgcloud__Dom_Prd_Meta_Type__c / cgcloud__Dom_Ast_Presence__c.
+  Deploy ID en sandbox: 0AfWD00000Fvhij0AB
+
+4.2 CONFIGURACIÓN CG CLOUD (NO MIGRABLE - REHACER A MANO EN PRODUCCIÓN)
+- Mobile App Picklist Mapping (página Setup "Picklist List Toggle Mapping"):
+  mapear los 3 campos anteriores a los dominios DomPrdState, DomPrdStatusType y DomBpaSalesRelevant,
+  guardar, y correr el batch: Database.executeBatch(new cgc_sync.PicklistAttributesMappingBatch(), 200);
+  Resultado esperado en cgc_sync__Sync_Mobile_App_PL_Repo__c: 40 + 40 + 8 valores.
+- Limpieza de mapeos basura: se eliminaron PTM-0184, PTM-0185 (malformados, sin namespace ni dominio)
+  y PTM-0186 (duplicado de Product2.cgcloud__State__c, campo ya tomado por el dominio DomState / PTM-0032).
+  NOTA: NO insertar mapeos por Apex directo en cgc_sync__Sync_Mobile_App_PL_Map__c. No generan valores.
+  El único camino válido es la página de Setup.
+
+- Tema móvil (cgc_sync__Sync_Mobile_App_Theme__c "Them default"):
+  El zip anterior (Salesforce_Theme_Icons_Maco_3.zip) fallaba validateThemeZip con error_code 8 porque
+  traía un MainBackground.png suelto en la raíz que el export original no lleva, y le faltaban las
+  entradas de directorio Application/ y Framework/.
+  Zip corregido: MacoProyect/Salesforce_Theme_Icons_Maco_FIX.zip (420 entradas, namelist idéntico al
+  export nativo de la org, 418 imágenes con el recoloreado Maco).
+  ContentVersion en sandbox: 068WD00000DP9tSYAT
+
+- Action Plan Template de Visita:
+  Nombre: "MACO - Visita Check-In / Check-Out"  UniqueName: MACO_Visita_CheckIn_CheckOut
+  ActionPlanType: Retail   (OJO: 'Industries' NO es válido con TargetEntityType = Visit, la org lo rechaza)
+  TargetEntityType: Visit  Status: Final (publicado)  Versión 1: Final
+  Items (ItemEntityType = Task, todos IsRequired):
+    1. Check-In en tienda
+    2. Levantamiento de inventario y existencias
+    3. Captura de pedido o cotización
+    4. Check-Out y cierre de visita
+  PENDIENTE: los pasos definitivos los debe confirmar MACO (sesión As-Is). Esto es un baseline.
+  Scripts: MacoProyect/create_action_plan_visita.apex y create_action_plan_items.apex
+
+- Order Templates de MACO habilitadas en móvil:
+  "Mako Pedido" y "Mako Cotización" tenían cgcloud__Creation_Platform__c = Laptop, por lo que NO
+  aparecían en la app móvil. Se cambiaron a 'Both'.
+
+4.3 PERMISOS
+- Permission Set "ActionPlans" asignado al usuario administrador (requerido para crear Action Plan
+  Templates; sin él la inserción falla con INVALID_TYPE).
+
+4.4 VERIFICADO SIN CAMBIOS
+- Apex Settings: enableApexApprovalLockUnlock = true (sigue activo tras el refresh).
+- Deployment Package SMADP-000005 "Plantilla fix 2.0" sigue Published y asignado a All.
+  No requiere regenerarse: los cambios de configuración (toggles, tema, plantillas) viajan por
+  sincronización, no dentro del paquete.
+
+4.5 PENDIENTE DE PROBAR EN DISPOSITIVO
+- Sincronizar desde la tablet del promotor y revisar que no reaparezcan en el log:
+    00000101 Missing Toggle: DomPrdState / DomPrdStatusType
+    00000100 Missing Toggle: BpaSalesRelevant
+    00000113 validateThemeZip / THEME_ZIP_VALIDATION
+  Consulta: SELECT cgc_sync__Message__c FROM cgc_sync__Sync_Mobile_App_Log__c
+            WHERE CreatedDate = TODAY AND cgc_sync__Log_Level__c = '1200'
+- Validar que aparezcan las plantillas "Mako Pedido" y "Mako Cotización" en la captura móvil.
+- Validar que la visita muestre el Action Plan con los 4 pasos.
+
+(Última actualización: 2026-08-16).
+
+4.6 FIELDSETS DE MOVILIDAD CON CAMPOS FANTASMA  (2026-08-16, tarde)
+- SINTOMA: pantallas en blanco en la app movil. En el log de sync:
+    00002414 __executeParameterizedQueries failed with error:
+    "(0) ERROR prepare stmt no such column: Account.Fax: SELECT Account.Id as pKey, ..."
+- CAUSA RAIZ REAL: el fieldset Account.cgcloud__MobilityRelevant listaba campos estandar que
+  YA NO EXISTEN en la org. Verificado por Apex describe: Account NO tiene Fax
+  (SOQL "SELECT Fax FROM Account" da INVALID_FIELD en todas las versiones de API, v52 a v67).
+  El generador de metadata movil emite esos campos en la consulta SQL que corre contra el
+  SQLite del dispositivo; la columna nunca se crea y truena la pantalla entera.
+  NO era esquema local viejo del dispositivo: por eso "Force Client Metadata Update" no lo curo.
+- CAMPOS MUERTOS ENCONTRADOS (barrido de los 265 fieldsets de la org, solo 2 rotos):
+    Account.cgcloud__MobilityRelevant -> AnnualRevenue, Fax, OperatingHoursId, Rating
+    Contact.cgcloud__MobilityRelevant -> Description
+  Fax, AnnualRevenue, Rating y Contact.Description son campos estandar ELIMINABLES que alguien
+  borro de la org. OperatingHoursId requiere Field Service, que no esta activado.
+- SOLUCION APLICADA: se quitaron esos campos de ambos fieldsets. Los 4 tenian
+  isFieldManaged=false, o sea que el suscriptor si puede quitarlos aunque el fieldset sea managed.
+  Deploy ID 0AfWD00000Fvnt00AB (Succeeded, 2 componentes).
+  Archivos versionados:
+    force-app/main/default/objects/Account/fieldSets/cgcloud__MobilityRelevant.fieldSet-meta.xml
+    force-app/main/default/objects/Contact/fieldSets/cgcloud__MobilityRelevant.fieldSet-meta.xml
+  Verificacion post-deploy: barrido de nuevo -> ROTOS=0.
+- EN PRODUCCION: NO copiar los fieldsets a ciegas. Correr primero el barrido, porque los campos
+  borrados pueden ser otros. Script: MacoProyect/check_fieldsets_huerfanos.apex
+- PENDIENTE: correr "Force Client Metadata Update" sobre el paquete publicado y sincronizar la
+  tablet para confirmar que desaparece el error 00002414.
+
+(Ultima actualizacion: 2026-08-16, sesion de tarde).
+
+4.7 "FORCE CLIENT METADATA UPDATE" SIN LA UI
+El boton de la lista de Deployment Packages NO hace magia: solo sella con la hora actual el
+unico registro de cgc_sync__Sync_Metadata_Changes__c (Identifier 000000). Tiene 8 campos de
+timestamp (DeploymentTimeStamp, MobilityThemesTimeStamp, NamedQueriesTimeStamp, NftsTimeStamp,
+SyncConfigurationTimeStamp, TrackedObjectDescribeTimeStamp, TrackedObjectSettingsTimeStamp,
+TranslationTimeStamp). El dispositivo compara contra su propio timestamp y, si el de la org es
+mayor, vuelve a bajar toda la metadata.
+
+Equivalente por CLI, mucho mas comodo que el modal en iframe que congela el navegador:
+   sf apex run -f MacoProyect/force_client_metadata_update.apex -o macosbx
+
+IMPORTANTE: hay que correrlo DESPUES de cualquier cambio de fieldset, tema, named query o
+plantilla. Si el timestamp es anterior al cambio, el dispositivo no se entera.
+Ejecutado el 2026-08-17 00:31:19 UTC, ya con los fieldsets corregidos (deploy 00:21).
+
+4.8 CONFIRMADO EN DISPOSITIVO (2026-08-17 00:34 UTC)
+Sync SH-0000000129, tipo FSOD (full sync on demand): Sync_State=Synchronized, Sync_Success=true,
+124 segundos, 11 registros bajados, y CERO registros en cgc_sync__Sync_Mobile_App_Log__c con
+Log_Level 1200 posteriores al resello de timestamps de las 00:31:19.
+
+El sync inmediatamente anterior (SH-0000000128, 00:29:15) todavia traia el error
+"no such column: Account.Fax". La unica diferencia entre ambos es el resello de timestamps.
+=> El fix de los fieldsets con campos fantasma queda VALIDADO en dispositivo.
+
+Tambien desaparecio "00001083 Label not available for theme Them default and language en",
+que habia aparecido en el sync de las 00:29.
+
+4.9 CORRECCION A 4.6: QUITAR LOS CAMPOS DEL FIELDSET NO BASTA
+Tras el fix de los fieldsets y un FSOD limpio (SH-0000000130, 01:01 UTC), la app SIGUE lanzando
+"no such column: Account.Fax". El detalle completo del log (campo cgc_sync__Details__c) muestra
+que la consulta trae alias fijos y logica cableada:
+   SELECT Account.Id as pKey, ..., Account.Fax as fax1,
+     case when Account_Extension__c.Priority__c = 'A - Priority' then ... end as priority,
+     case when Account_Extension__c.Class_Of_Trade__c = 'SM' then ... end
+=> La pantalla de detalle de cuenta la dibuja el BINARIO de la app, no el fieldset. La app pide
+   Account.Fax siempre. La unica salida es que el campo EXISTA en la org.
+
+CAMPOS ESTANDAR QUE FALTAN EN LA ORG (verificado uno por uno con SOQL):
+   Account.Fax, Account.AnnualRevenue, Account.Rating, Account.Ownership, Contact.Description
+   (Account.Phone si existe, sirve de control)
+
+TRAMPA IMPORTANTE: un deploy de metadata NO restaura un campo estandar borrado.
+El deploy reporta "Changed" y "Succeeded", pero no crea nada. Incluso el --dry-run pasa.
+Verificar SIEMPRE con SOQL despues, no confiar en el resultado del deploy.
+Detalle menor: al desplegar un campo estandar no se puede incluir <label>, la org lo rechaza con
+"Cannot specify label on standard field".
+
+CAMINO CORRECTO: Setup > Object Manager > Account > Fields & Relationships > enlace
+"Deleted Fields" > Undelete. La papelera de campos solo guarda 15 dias; pasado ese plazo hay que
+abrir caso con Salesforce Support.
+
+PARA PRODUCCION: revisar si a esos objetos les faltan los mismos campos. Si en produccion tambien
+fueron borrados, la app movil va a fallar igual y hay que restaurarlos ANTES de desplegar nada.
+
+PENDIENTE al restaurar los campos: revertir el cambio de 4.6 y volver a meter Fax, AnnualRevenue
+y Rating en Account.cgcloud__MobilityRelevant y Description en Contact.cgcloud__MobilityRelevant,
+porque el fieldset si decide que columnas se bajan al SQLite del dispositivo.
+OperatingHoursId es caso aparte: pide Field Service, que no esta activado en la org.
+
+4.10 CAUSA RAIZ DEFINITIVA: NO FALTABAN CAMPOS, FALTABA FLS
+Las secciones 4.6 y 4.9 se equivocaron al concluir que los campos estaban borrados de la org.
+NO ES ASI. Los campos EXISTEN. Estaban OCULTOS POR FIELD LEVEL SECURITY.
+
+POR QUE SE CONFUNDIO EL DIAGNOSTICO (no repetir estos errores):
+- Un campo oculto por FLS responde a SOQL con INVALID_FIELD "No such column X on entity Y",
+  EXACTAMENTE el mismo mensaje que un campo inexistente. El mensaje NO distingue los dos casos.
+- Object Manager en Setup SI muestra el campo, porque Setup ignora el FLS. Si Setup lo muestra
+  y SOQL lo niega, es FLS. Siempre.
+- Las consultas a FieldPermissions filtrando por Field ('Account.Fax') son ENGANOSAS: Salesforce
+  filtra por el nombre del campo ignorando el objeto, asi que devuelve Contact.Fax, Quote.Fax,
+  etc. y parece que el permiso existe cuando no. Filtrar SIEMPRE por SobjectType ademas del
+  campo, o filtrar en el cliente.
+- PRUEBA FIABLE para saber si un campo existe: desplegar en --dry-run un PermissionSet con
+  fieldPermissions sobre ese campo. Si el campo no existiera, el deploy lo rechaza por nombre.
+  Si pasa, el campo existe y lo que falta es acceso.
+
+CAMPOS QUE EL PROMOTOR NO PODIA LEER:
+  Account.Fax, Account.AnnualRevenue, Account.Rating, Account.Ownership, Contact.Description
+  (Account.OperatingHoursId ya lo tenia, via el permission set Mobile_FLS_Bypass)
+
+SOLUCION APLICADA: permission set MACO_Movilidad_FLS, versionado en
+  force-app/main/default/permissionsets/MACO_Movilidad_FLS.permissionset-meta.xml
+  Asignado a promotor@maco.com y a juanluis.ruiz@technovalue.com.mx.
+  Verificado despues: los 6 campos ya responden a SOQL.
+  Se revirtio el cambio de 4.6: los campos volvieron a los dos fieldsets MobilityRelevant,
+  porque el fieldset si decide que columnas se bajan al SQLite del dispositivo.
+  Timestamps de metadata resellados a las 01:16:54 UTC.
+
+BARRIDO DE FLS DEL PROMOTOR: script MacoProyect/check_fls_promotor.apex
+  Recorre los fieldsets de movilidad y reporta los campos permissionable que el usuario no puede
+  leer. Tras el permission set: 0 faltantes reales. Los 22 que reporta son componentes de campos
+  compuestos (BillingCity, ShippingStreet, Geolocation) que no tienen FLS propio: heredan de
+  Account.BillingAddress y Account.ShippingAddress, que si estan permitidos. Falsos positivos.
+
+4.11 VISITAS QUE NO BAJABAN AL MOVIL
+La org tenia 89 visitas de agosto y el promotor no veia ninguna. No era permisos: las dos named
+queries que alimentan la agenda exigen Visit Template, y 85 de las 89 no lo tenian:
+   CallsOfToursForUser:              WHERE cgcloud__Tour__c IN ::ValidToursForUser::
+                                       AND Tour != null AND cgcloud__Visit_Template__c != null
+   RelevantCallsForManagedCustomers: WHERE AccountId IN ::ManagedAccountForUser::
+                                       AND cgcloud__Distribution_Relevant__c = true
+                                       AND cgcloud__Visit_Template__c != null
+Se asigno el template "On Premise / Sales" (a69WD00000CwG0gYAF) a las 85, que es el que ya usaban
+las 4 visitas de julio que si funcionaban. Las 89 cumplen ahora el filtro.
+PENDIENTE: confirmar con MACO si ese es el template correcto para su proceso real de visita.
+
+REGLA GENERAL PARA "NO ME BAJA X AL MOVIL": revisar la named query del objeto en
+cgc_sync__Sync_Named_Query__c antes de sospechar de permisos. La app no baja todo: baja lo que
+esas consultas seleccionan. Las cuentas, por ejemplo, se filtran por cgcloud__Account_Manager__c
+vigente, NO por el owner del registro.
+
+
+4.12 ARRANQUE BLOQUEADO: LANDING PAGE "ADVANCED USER COCKPIT"  -- RESUELTO
+SINTOMA: tras borrar los datos locales, el onboarding se quedaba en "Downloading More Data" con un
+dialogo "Error occurred. Please ask your Administrator.". La descarga seguia avanzando por detras
+pero el dialogo bloqueaba todo y nunca se llegaba a la pantalla principal.
+
+En el log, un unico error por intento:
+   00000351 action configureStartScreen_Decision failed. CallStack:
+   Error: No next action found for action: configureStartScreen_Decision halting execution.
+El campo cgc_sync__Details__c venia NULL: sin stack ni contexto.
+
+CAUSA RAIZ: el registro de cgcloud__User_Setting__c del promotor tenia
+   cgcloud__Landing_Page__c = AdvancedUserCockpit
+La app no encuentra transicion valida para esa pantalla inicial y detiene la maquina de estados.
+
+SOLUCION: poner cgcloud__Landing_Page__c = MainMenu y resellar timestamps.
+   Valores validos de la picklist: MainMenu, UserCockpit, AdvancedUserCockpit.
+   Solo hay 1 registro de User Setting en toda la org (US-00000, del promotor).
+   En Lightning: /lightning/o/cgcloud__User_Setting__c/list
+   Tambien se puede cambiar desde la pantalla Settings de la propia app movil.
+Verificado: 0 errores despues del cambio, la ficha de cuenta muestra datos y los syncs corren en
+verde (SH-0000000137 y SH-0000000138).
+
+OJO: AdvancedUserCockpit es un valor VALIDO de la picklist. Que rompa el arranque es un bug del
+binario, no una configuracion mal puesta. Salesforce tiene documentado este mismo error en sus FAQ
+de Consumer Goods Cloud, con la misma solucion (cambiar de Advanced Cockpit a Main Menu). Si MACO
+quiere el Advanced Cockpit, hay que abrir caso con Salesforce Support.
+
+Nota de version: el dispositivo que fallaba corre la app 262.0006.00 (326080500). El que habia
+completado onboarding sin problema el 06/08 corre 262.0005.00 (326071500). No se llego a probar si
+la version influye, porque el cambio de landing page resolvio el problema antes.
+
+HIPOTESIS DESCARTADAS EN EL CAMINO (no repetirlas):
+ - Los 3 roles moviles simultaneos (CGCloud_Retail_Sales_User, Route_Sales_User, Hybrid_User).
+   Se dejo solo Hybrid y el error persistio identico. El cambio se mantuvo igual porque tener los
+   tres es incorrecto de todas formas: son excluyentes por diseno.
+ - El tema movil. Se desactivo por completo (isActive e isDefault en false) y el error persistio.
+   PENDIENTE: volver a activarlo, quedo apagado tras la prueba.
+ - Subir el nivel de log del dispositivo (minSubmitLogLevel y minCacheLogLevel a 100,
+   Trace_Mode_On = true en la instalacion SMAI-000022). El intento siguiente subio un solo
+   registro: el mismo error. La app falla antes de aplicar la configuracion de trazas.
+   PENDIENTE: devolver esos valores a su estado normal (estaban en 900, trace en false).
+
+4.13 ESTADO FINAL DE LA SESION DEL 2026-08-16/17
+FUNCIONANDO Y VERIFICADO EN DISPOSITIVO:
+ - Lista de clientes con las 4 cuentas gestionadas por el promotor.
+ - Ficha de cuenta con datos (Id, Name, Second Name, Matchcode, direccion, telefono).
+ - Sync en verde, 0 errores en el log.
+PENDIENTE DE VERIFICAR EN DISPOSITIVO:
+ - Que aparezcan las 89 visitas de agosto en la agenda.
+ - Que el boton "+" abra las plantillas "Mako Pedido" y "Mako Cotizacion".
+ - Que la visita muestre el Action Plan con los 4 pasos de Check-In / Check-Out.
+
+
+ACLARACION a 4.12: los niveles de log NO hubo que restaurarlos. El onboarding creo una instalacion nueva (SMAI-000023) con los valores por defecto (900, trace off), y la SMAI-000022 donde se habian subido las trazas desaparecio. La instalacion activa del SM-G998B es SMAI-000023.
+QUEDA PENDIENTE DE VERDAD: reactivar el tema movil (a2OWD00000DPo292AD), que quedo con isActive e isDefault en false tras la prueba de descarte.
+

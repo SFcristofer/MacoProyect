@@ -1,0 +1,185 @@
+DOCUMENTO TÉCNICO - REQUERIMIENTOS DE INTEGRACIÓN API CON ERP ZAFIRO
+PROYECTO: MACO - CONSUMER GOODS CLOUD (APP MÓVIL OFFLINE/ONLINE)
+PREPARADO PARA: Ana María / Ing. Abraham (a distribuir al proveedor de Zafiro)
+PREPARADO POR: Equipo Salesforce (Cris)
+ESTADO: Borrador para revisión interna antes de enviar a Zafiro
+--------------------------------------------------------------------
+
+0. OBJETIVO DE ESTE DOCUMENTO
+--------------------------------------------------------------------
+Este documento formaliza el "Requerimiento Inmediato" de la Etapa 3 del
+plan de implementación: identificar y solicitar al proveedor del ERP
+Zafiro las APIs, servicios o desarrollos específicos necesarios para que
+la nueva app móvil de Consumer Goods Cloud (CG Cloud) opere sin fricciones
+con los datos de Zafiro.
+
+Es distinto a la integración que YA existe hoy entre Salesforce (Sales
+Cloud, org de ventas actual) y Zafiro. Esa integración existente sirve
+como punto de partida y se referencia en la Sección 1, pero CG Cloud
+móvil impone un requisito nuevo: los promotores trabajan OFFLINE en
+campo, por lo que el catálogo, precios, clientes y promociones deben
+vivir ya sincronizados DENTRO de Salesforce antes de que el dispositivo
+descargue la información — no puede depender de una consulta en vivo a
+Zafiro en el momento en que el promotor está frente al cliente sin señal.
+
+--------------------------------------------------------------------
+1. ESTADO ACTUAL DE LA INTEGRACIÓN SALESFORCE <-> ZAFIRO (YA EXISTE)
+--------------------------------------------------------------------
+Referencia técnica para el proveedor: esto ya está construido y en uso
+en la org de Sales Cloud. Lo mencionamos porque probablemente se pueda
+reutilizar o extender para CG Cloud, en vez de construir desde cero.
+
+1.1 Salesforce -> Zafiro (push), YA EXISTE:
+    - Crear Pedido: envía SalesforceID, AlmacenID, Fecha, Cliente,
+      TipoImpuesto, Moneda, Paridad, SubTotal, TotalImpuesto,
+      TipoEntregaVenta, TipoVenta, FechaPromesa, OCCliente, y el arreglo
+      de Artículos (Articulo, Cantidad, Precio, TipoPrecio,
+      ImpuestoPorcentaje, Impuesto, Descripcion). Endpoint:
+      callout:IntegracionZafiro/salesforce/CrearPedido. Responde con
+      FolioPedido.
+    - Crear Cliente: envía SalesforceID, Nombre, Direccion, Ciudad,
+      Estado, Cp, Pais, Email, WebSite, Observaciones, Rfc. Endpoint:
+      callout:IntegracionZafiro/salesforce/CrearCliente. Responde con
+      ClienteID (se guarda en Account.ZF_Cliente_ID__c).
+    - Autenticación: token Bearer de sistema (no por usuario), gestionado
+      por una clase de autenticación con refresh de token.
+
+1.2 Zafiro -> Salesforce (push), YA EXISTE:
+    - Actualizar Existencias: Zafiro empuja a un endpoint REST de
+      Salesforce (/services/apexrest/UpdateExistencias) un arreglo con
+      almacenId, articuloId, existencia, porEntregar, porSurtir,
+      ubicacion, clasificacion. Salesforce actualiza el registro de
+      existencia por almacén+artículo.
+
+1.3 Lo que NO existe hoy (confirmado por el diagnóstico técnico de la
+    sandbox, ver documento de diagnóstico técnico aparte):
+    - Zafiro no expone el estatus real de "cliente habilitado/inhabilitado"
+      (crédito, cobranza) — Salesforce solo valida que exista el ID.
+    - No se manda a Zafiro qué usuario de Salesforce generó el pedido
+      (llega con cuenta de sistema genérica).
+    - No existe el motivo de no-surtido de una partida (vive solo en
+      compras, dentro de Zafiro).
+    - No hay sincronización de Listas de Precios ni Catálogo de
+      Productos como flujo formal (hoy la existencia se actualiza vía
+      REST, pero precio/catálogo no tienen un mecanismo equivalente
+      confirmado).
+    - No hay integración de Cotizaciones ni Promociones en ningún
+      sentido.
+
+--------------------------------------------------------------------
+2. REQUERIMIENTOS POR DOMINIO PARA CG CLOUD (LO QUE SE VA A PEDIR)
+--------------------------------------------------------------------
+Para cada dominio: dirección del flujo, frecuencia necesaria, y qué se
+necesita preguntar/pedir a Zafiro. La frecuencia está pensada para que
+el promotor pueda sincronizar dos veces al día (inicio y fin de jornada)
+tal como opera hoy con la app actual.
+
+2.1 CLIENTES
+    Dirección: Zafiro -> Salesforce (catálogo maestro), Salesforce ->
+               Zafiro (alta de prospecto nuevo).
+    Frecuencia: batch/consulta periódica (mínimo 2x/día) + tiempo real
+                para alta de prospecto.
+    Ya existe: alta de cliente nuevo (CrearCliente).
+    Falta pedir a Zafiro:
+    - Servicio de CONSULTA/EXTRACCIÓN masiva de los ~11,000 clientes
+      históricos (no solo alta uno por uno) — para carga inicial y
+      refresh periódico en Salesforce.
+    - Campo de estatus real del cliente (habilitado/inhabilitado,
+      motivo, límite de crédito si aplica) para bloquear pedidos a
+      clientes suspendidos.
+    - Confirmar si Zafiro puede notificar cambios de estatus de cliente
+      (webhook/push) o si Salesforce debe consultarlo periódicamente.
+
+2.2 LISTAS DE PRECIOS
+    Dirección: Zafiro -> Salesforce.
+    Frecuencia: batch periódico (la que Zafiro recomiende según qué tan
+                seguido cambian precios — mínimo diario).
+    Falta pedir a Zafiro:
+    - Servicio de EXTRACCIÓN de listas de precios por cliente/canal/
+      lista, con vigencia (fecha desde/hasta) y moneda.
+    - Confirmar estructura de PricebookEntry equivalente en Zafiro (¿un
+      cliente puede tener más de una lista vigente a la vez?).
+
+2.3 CATÁLOGO DE PRODUCTOS
+    Dirección: Zafiro -> Salesforce.
+    Frecuencia: batch periódico (catálogo cambia con menor frecuencia
+                que precios — semanal o al cambio).
+    Falta pedir a Zafiro:
+    - Servicio de EXTRACCIÓN de catálogo completo: código de artículo,
+      descripción, unidad de medida, clasificación, estatus
+      (activo/descontinuado), imagen si aplica.
+    - Confirmar si el catálogo se segmenta por almacén/región (relevante
+      para el hallazgo de "un pedido no puede dividirse entre
+      almacenes" del diagnóstico técnico — hay que saber si Zafiro
+      modela existencia por almacén a nivel de catálogo o solo a nivel
+      pedido).
+
+2.4 PEDIDOS
+    Dirección: Salesforce -> Zafiro (ya existe, ver 1.1) + Zafiro ->
+               Salesforce para estatus de surtido/backorder.
+    Frecuencia: tiempo real al capturar (ya existe); estatus de
+                surtido idealmente en tiempo real o casi (evitar el
+                patrón síncrono sin reintentos que hoy causa
+                inconsistencias, según diagnóstico técnico).
+    Falta pedir a Zafiro:
+    - Adaptar el contrato de CrearPedido para incluir identificador de
+      usuario/promotor de Salesforce (trazabilidad).
+    - Servicio o webhook de actualización de estatus (surtido,
+      backorder, venta perdida) con motivo cuando no se surte completo.
+    - Confirmar si Zafiro puede recibir un pedido dividido en más de un
+      almacén, o si por diseño de Zafiro un pedido siempre corresponde
+      a un solo almacén (esto define si vale la pena rediseñar el
+      modelo de datos en Salesforce).
+
+2.5 COTIZACIONES
+    Dirección: a definir — hoy Zafiro no participa de cotizaciones.
+    Frecuencia: a definir según respuesta de Zafiro.
+    Falta pedir a Zafiro:
+    - Confirmar si Zafiro necesita conocer las cotizaciones antes de
+      que se conviertan en pedido, o si para Zafiro una cotización solo
+      existe cuando se acepta y se convierte en pedido (esto cambia
+      todo el diseño: si Zafiro no necesita cotizaciones, no hay
+      integración que construir en este dominio, solo lógica interna de
+      Salesforce).
+
+2.6 PROMOCIONES
+    Dirección: Zafiro -> Salesforce.
+    Frecuencia: batch periódico (al alta/cambio de promoción vigente).
+    Falta pedir a Zafiro:
+    - Servicio de EXTRACCIÓN de promociones vigentes: código, artículos
+      aplicables, tipo de descuento, vigencia, cliente/canal aplicable.
+    - Confirmar si las promociones se validan/aplican en Zafiro al
+      recibir el pedido, o si Salesforce debe calcular el descuento
+      antes de enviar el pedido (esto define si el promotor ve el
+      precio ya con descuento en la app offline o no).
+
+--------------------------------------------------------------------
+3. PREGUNTAS CONCRETAS PARA EL PROVEEDOR DE ZAFIRO (COPIAR/PEGAR)
+--------------------------------------------------------------------
+1. ¿Existe hoy algún servicio de EXTRACCIÓN MASIVA (no solo alta
+   individual) para Clientes, Catálogo de Productos, Listas de Precios
+   y Promociones? Si sí, ¿formato, autenticación y límites de volumen?
+2. ¿Zafiro puede exponer el estatus de habilitación/crédito del cliente
+   como campo consultable o notificarlo por webhook?
+3. ¿Es posible recibir en el servicio de Crear Pedido un identificador
+   de usuario/vendedor adicional al que ya se envía?
+4. ¿Existe o se puede construir un servicio que notifique a Salesforce
+   cuándo una partida no se surtió completa, incluyendo el motivo?
+5. ¿Un pedido en Zafiro puede asociarse a más de un almacén, o el
+   diseño de Zafiro asume un almacén único por pedido?
+6. ¿Zafiro necesita visibilidad de las cotizaciones antes de que se
+   conviertan en pedido, o solo participa una vez aceptado el pedido?
+7. ¿Cómo se calculan/aplican los descuentos de promociones hoy: en
+   Zafiro al recibir el pedido, o se espera que el sistema de origen
+   (Salesforce) ya envíe el precio con descuento aplicado?
+8. ¿Qué frecuencia de sincronización recomienda Zafiro para catálogo y
+   precios sin saturar su sistema (tiempo real, cada hora, diario)?
+
+--------------------------------------------------------------------
+4. SIGUIENTE PASO
+--------------------------------------------------------------------
+Este borrador debe revisarse con Ana María / Ing. Abraham antes de
+enviarse formalmente al proveedor de Zafiro (Etapa 3 del plan). Una vez
+que Zafiro responda las preguntas de la Sección 3, se define el diseño
+técnico de cada dominio (Sección 2) y se puede continuar con el paso 2
+del plan de trabajo.
